@@ -70,7 +70,7 @@
             </div>
             <div>
               <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">PENGAWASAN NATARU 2026/2027</h1>
-              <p class="text-[11px] sm:text-xs text-blue-200 leading-tight">Ombudsman RI Perwakilan Provinsi NTT</p>
+              <p class="text-[11px] sm:text-xs text-blue-200 leading-tight">Perwakilan Ombudsman RI Provinsi NTT</p>
             </div>
           </div>
 
@@ -1231,10 +1231,16 @@
                      <img src="${val.foto}" alt="Bukti" class="w-16 h-12 object-cover rounded-lg border border-slate-300 shadow-sm">
                      <button type="button" onclick="removeIndicatorPhoto('${item.id}')" title="Hapus foto" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] leading-none flex items-center justify-center shadow">&times;</button>
                    </div>`
-                : `<label class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-100 text-blue-800 cursor-pointer text-[11px] font-medium transition-colors">
-                     <i data-lucide="camera" class="w-3.5 h-3.5"></i> Pilih Foto
-                     <input type="file" accept="image/*" class="hidden" onchange="handleIndicatorPhoto('${item.id}', this)">
-                   </label>`
+                : `<div class="flex flex-wrap items-center justify-center gap-1">
+                     <label class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer text-[11px] font-medium transition-colors" title="Ambil foto langsung dari kamera">
+                       <i data-lucide="camera" class="w-3.5 h-3.5"></i> Kamera
+                       <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleIndicatorPhoto('${item.id}', this)">
+                     </label>
+                     <label class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer text-[11px] font-medium transition-colors" title="Pilih foto dari galeri">
+                       <i data-lucide="image" class="w-3.5 h-3.5"></i> Galeri
+                       <input type="file" accept="image/*" class="hidden" onchange="handleIndicatorPhoto('${item.id}', this)">
+                     </label>
+                   </div>`
               }
             </div>
           </td>
@@ -1296,10 +1302,16 @@
           </div>`;
       } else {
         wrap.innerHTML = `
-          <label class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-100 text-blue-800 cursor-pointer text-[11px] font-medium transition-colors">
-            <i data-lucide="camera" class="w-3.5 h-3.5"></i> Pilih Foto
-            <input type="file" accept="image/*" class="hidden" onchange="handleIndicatorPhoto('${id}', this)">
-          </label>`;
+          <div class="flex flex-wrap items-center justify-center gap-1">
+            <label class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer text-[11px] font-medium transition-colors" title="Ambil foto langsung dari kamera">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i> Kamera
+              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleIndicatorPhoto('${id}', this)">
+            </label>
+            <label class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer text-[11px] font-medium transition-colors" title="Pilih foto dari galeri">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i> Galeri
+              <input type="file" accept="image/*" class="hidden" onchange="handleIndicatorPhoto('${id}', this)">
+            </label>
+          </div>`;
         lucide.createIcons();
       }
     }
