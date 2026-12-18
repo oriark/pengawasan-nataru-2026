@@ -508,8 +508,8 @@
         <div class="flex items-center gap-2.5">
           <i data-lucide="sheet" class="w-5 h-5"></i>
           <div>
-            <h3 class="font-bold text-base">Hubungkan ke Database Google Sheets</h3>
-            <p class="text-xs text-emerald-100">Sinkronisasi otomatis menggunakan Google Apps Script</p>
+            <h3 class="font-bold text-base">Hubungkan ke Database</h3>
+            <p class="text-xs text-emerald-100">Sinkronisasi otomatis</p>
           </div>
         </div>
         <button onclick="closeGSheetsModal()" class="p-1.5 rounded-lg hover:bg-white/10">
@@ -1395,10 +1395,10 @@
           saveRecordsToStorage();
           renderDashboard();
           renderLaporan();
-          showToast(`Berhasil memuat ${records.length} data dari Google Sheets`);
+          showToast(`Berhasil memuat ${records.length} data dari Database`);
         }
       } catch (err) {
-        console.warn('Tidak dapat mengambil data dari Google Sheets, menggunakan data lokal:', err);
+        console.warn('Tidak dapat mengambil data dari Database, menggunakan data lokal:', err);
       }
     }
 
@@ -1417,7 +1417,7 @@
           body: JSON.stringify(payload)
         });
       } catch (err) {
-        console.error('Gagal sinkron ke Google Sheets:', err);
+        console.error('Gagal sinkron ke Database:', err);
       }
     }
 
@@ -1431,7 +1431,7 @@
           body: JSON.stringify({ action: 'delete', id: id })
         });
       } catch (err) {
-        console.error('Gagal menghapus data di Google Sheets:', err);
+        console.error('Gagal menghapus data di Database:', err);
       }
     }
 
