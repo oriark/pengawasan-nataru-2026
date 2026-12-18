@@ -240,7 +240,7 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1" id="lbl_namaLokasi">Nama Lokasi <span class="text-rose-500">*</span></label>
-                <input type="text" id="f_namaLokasi" required placeholder="Tulis nama lokus disini" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <input type="text" id="f_namaLokasi" required placeholder="Contoh: Terminal Bimoku Kupang" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Kota / Kabupaten (NTT) <span class="text-rose-500">*</span></label>
@@ -508,7 +508,7 @@
         <div class="flex items-center gap-2.5">
           <i data-lucide="sheet" class="w-5 h-5"></i>
           <div>
-            <h3 class="font-bold text-base">Hubungkan ke Database</h3>
+            <h3 class="font-bold text-base">Hubungkan ke Database Google Sheets</h3>
             <p class="text-xs text-emerald-100">Sinkronisasi otomatis menggunakan Google Apps Script</p>
           </div>
         </div>
@@ -1273,6 +1273,17 @@
       renderPhotoPreview(id);
     }
 
+    function onKetersediaanChange(id, value) {
+      const wrap = document.getElementById(`kondisi_wrap_${id}`);
+      if (!wrap) return;
+      if (value === 'ADA') {
+        wrap.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        wrap.classList.add('opacity-40', 'pointer-events-none');
+        document.querySelectorAll(`input[name="kon_${id}"]`).forEach(r => r.checked = false);
+      }
+    }
+
     function renderPhotoPreview(id) {
       const wrap = document.getElementById(`photo_preview_wrap_${id}`);
       if (!wrap) return;
@@ -1384,10 +1395,10 @@
           saveRecordsToStorage();
           renderDashboard();
           renderLaporan();
-          showToast(`Berhasil memuat ${records.length} data dari Database`);
+          showToast(`Berhasil memuat ${records.length} data dari Google Sheets`);
         }
       } catch (err) {
-        console.warn('Tidak dapat mengambil data dari Database, menggunakan data lokal:', err);
+        console.warn('Tidak dapat mengambil data dari Google Sheets, menggunakan data lokal:', err);
       }
     }
 
@@ -1406,7 +1417,7 @@
           body: JSON.stringify(payload)
         });
       } catch (err) {
-        console.error('Gagal sinkron ke Database:', err);
+        console.error('Gagal sinkron ke Google Sheets:', err);
       }
     }
 
@@ -1420,7 +1431,7 @@
           body: JSON.stringify({ action: 'delete', id: id })
         });
       } catch (err) {
-        console.error('Gagal menghapus data di Database:', err);
+        console.error('Gagal menghapus data di Google Sheets:', err);
       }
     }
 
