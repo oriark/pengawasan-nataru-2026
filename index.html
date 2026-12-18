@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengawasan Nataru 2026/2027 - Ombudsman RI Provinsi NTT</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js untuk Statistik -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Font Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .print-break { page-break-before: always; }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-2xl { box-shadow: none !important; }
+      .border { border-color: #d1d5db !important; }
+      body.printing-modal > .min-h-screen { display: none !important; }
+      body.printing-modal #modalDetail {
+        display: block !important;
+        position: static !important;
+        background: white !important;
+        padding: 0 !important;
+      }
+      body.printing-modal #modalDetail > div {
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border-radius: 0 !important;
+      }
+      body.printing-modal #modalBody {
+        overflow: visible !important;
+        padding: 12px 0 !important;
+      }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0 no-print">
+    <div id="toastInner" class="flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg bg-slate-900 text-white text-sm font-medium">
+      <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toastMsg">Data berhasil disimpan</span>
+    </div>
+  </div>
+
+  <!-- Layout Wrapper -->
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-md sticky top-0 z-40 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/20">
+              <i data-lucide="shield-check" class="w-6 h-6 text-amber-400"></i>
+            </div>
+            <div>
+              <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">PENGAWASAN NATARU 2026/2027</h1>
+              <p class="text-[11px] sm:text-xs text-blue-200 leading-tight">Ombudsman RI Perwakilan Provinsi NTT</p>
+            </div>
+          </div>
+
+          <!-- Navigasi Utama -->
+          <nav class="hidden md:flex items-center gap-1 bg-white/10 p-1 rounded-xl">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-blue-900 shadow-sm flex items-center gap-2">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard & Statistik
+            </button>
+            <button onclick="switchTab('input')" id="nav-input" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-blue-100 hover:bg-white/10 flex items-center gap-2">
+              <i data-lucide="clipboard-edit" class="w-4 h-4"></i> Form Inputan
+            </button>
+            <button onclick="switchTab('laporan')" id="nav-laporan" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-blue-100 hover:bg-white/10 flex items-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4"></i> Laporan & Rekap
+            </button>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <!-- Mobile menu toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobileNav" class="hidden md:hidden pb-3 pt-1 flex flex-col gap-1 border-t border-white/10">
+          <button onclick="switchTab('dashboard'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10 flex items-center gap-2">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard & Statistik
+          </button>
+          <button onclick="switchTab('input'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10 flex items-center gap-2">
+            <i data-lucide="clipboard-edit" class="w-4 h-4"></i> Form Inputan
+          </button>
+          <button onclick="switchTab('laporan'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10 flex items-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4"></i> Laporan & Rekap
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: DASHBOARD & STATISTIK                                        -->
+      <!-- =================================================================== -->
+      <section id="tab-dashboard" class="space-y-6">
+        <!-- Info Banner -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Ringkasan Pengawasan Nataru 2026/2027 - NTT</h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              Mencakup <strong>9 Lokus Pengawasan</strong> (Terminal, Pelabuhan, Bandara, Jalan Raya, Pusat Keramaian, Gereja, Pasar, SPBU, dan Faskes).
+              <span class="inline-block ml-1 px-2 py-0.5 text-[11px] font-medium bg-amber-100 text-amber-800 rounded-full">Lampiran 2 Stasiun ditiadakan (NTT)</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <select id="dashFilterLokus" onchange="renderDashboard()" class="text-sm border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="ALL">Semua Lokus (9)</option>
+            </select>
+            <button onclick="switchTab('input')" class="px-4 py-2 bg-blue-800 hover:bg-blue-900 text-white text-sm font-medium rounded-xl flex items-center gap-1.5 shadow-sm transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i> Input Baru
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pemantauan</span>
+              <span class="p-2 bg-blue-50 text-blue-700 rounded-xl"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
+            </div>
+            <p id="kpiTotalLokasi" class="text-3xl font-bold text-slate-900 mt-2">0</p>
+            <p class="text-xs text-slate-500 mt-1">Formulir tersimpan</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Indikator Tersedia</span>
+              <span class="p-2 bg-emerald-50 text-emerald-700 rounded-xl"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+            </div>
+            <p id="kpiPersenAda" class="text-3xl font-bold text-emerald-600 mt-2">0%</p>
+            <p id="kpiSubAda" class="text-xs text-slate-500 mt-1">0 dari 0 indikator ADA</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Kondisi Baik</span>
+              <span class="p-2 bg-indigo-50 text-indigo-700 rounded-xl"><i data-lucide="thumbs-up" class="w-4 h-4"></i></span>
+            </div>
+            <p id="kpiPersenBaik" class="text-3xl font-bold text-indigo-600 mt-2">0%</p>
+            <p id="kpiSubBaik" class="text-xs text-slate-500 mt-1">0 Baik / 0 Kurang</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Perlu Tindak Lanjut</span>
+              <span class="p-2 bg-rose-50 text-rose-700 rounded-xl"><i data-lucide="alert-triangle" class="w-4 h-4"></i></span>
+            </div>
+            <p id="kpiTotalTemuan" class="text-3xl font-bold text-rose-600 mt-2">0</p>
+            <p class="text-xs text-slate-500 mt-1">Indikator Tidak Ada / Kurang</p>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-700"></i> Statistik Ketersediaan & Kondisi per Lokus
+            </h3>
+            <div class="h-72 relative">
+              <canvas id="chartLokus"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i data-lucide="pie-chart" class="w-4 h-4 text-blue-700"></i> Proporsi Penilaian Indikator
+            </h3>
+            <div class="h-72 relative flex items-center justify-center">
+              <canvas id="chartProporsi"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Kartu 9 Lokus -->
+        <div>
+          <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Ringkasan per Lokus Pengawasan</h3>
+          <div id="lokusCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: FORM INPUTAN                                                 -->
+      <!-- =================================================================== -->
+      <section id="tab-input" class="hidden space-y-6">
+        <!-- Pilih Lokus -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Formulir Pengawasan Layanan Publik Nataru 2026/2027</h2>
+              <p class="text-xs text-slate-500">Pilih lokus pengawasan di bawah ini untuk menampilkan tabel instrumen sesuai lampiran resmi Ombudsman RI.</p>
+            </div>
+            <span id="formEditBadge" class="hidden px-3 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full">Mode Edit Data</span>
+          </div>
+
+          <div id="lokusSelectorGrid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+            <!-- Tombol lokus diisi JS -->
+          </div>
+        </div>
+
+        <!-- Form Container -->
+        <form id="monitoringForm" onsubmit="saveForm(event)" class="space-y-6">
+          <input type="hidden" id="editRecordId" value="" />
+
+          <!-- Identitas Lokasi -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-blue-900 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4"></i> <span id="formTitleLokus">Identitas Lokasi Pemantauan</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Hari / Tanggal <span class="text-rose-500">*</span></label>
+                <input type="date" id="f_tanggal" required class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1" id="lbl_namaLokasi">Nama Lokasi <span class="text-rose-500">*</span></label>
+                <input type="text" id="f_namaLokasi" required placeholder="Tulis nama lokus disini" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Kota / Kabupaten (NTT) <span class="text-rose-500">*</span></label>
+                <select id="f_kabkota" required class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                  <option value="">-- Pilih Kota/Kabupaten --</option>
+                  <option>Kota Kupang</option>
+                  <option>Kabupaten Kupang</option>
+                  <option>Kabupaten Timor Tengah Selatan</option>
+                  <option>Kabupaten Timor Tengah Utara</option>
+                  <option>Kabupaten Belu</option>
+                  <option>Kabupaten Malaka</option>
+                  <option>Kabupaten Alor</option>
+                  <option>Kabupaten Rote Ndao</option>
+                  <option>Kabupaten Sabu Raijua</option>
+                  <option>Kabupaten Flores Timur</option>
+                  <option>Kabupaten Sikka</option>
+                  <option>Kabupaten Ende</option>
+                  <option>Kabupaten Nagekeo</option>
+                  <option>Kabupaten Ngada</option>
+                  <option>Kabupaten Manggarai Timur</option>
+                  <option>Kabupaten Manggarai</option>
+                  <option>Kabupaten Manggarai Barat</option>
+                  <option>Kabupaten Lembata</option>
+                  <option>Kabupaten Sumba Timur</option>
+                  <option>Kabupaten Sumba Tengah</option>
+                  <option>Kabupaten Sumba Barat</option>
+                  <option>Kabupaten Sumba Barat Daya</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Provinsi</label>
+                <input type="text" id="f_provinsi" value="Nusa Tenggara Timur" readonly class="w-full text-sm border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-slate-600">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu Mulai (WITA)</label>
+                  <input type="time" id="f_waktuMulai" value="08:00" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu Selesai (WITA)</label>
+                  <input type="time" id="f_waktuSelesai" value="12:00" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+              </div>
+              <div id="wrap_extraField">
+                <label class="block text-xs font-semibold text-slate-600 mb-1" id="lbl_extraField">Keterangan Tambahan</label>
+                <input type="text" id="f_extraField" placeholder="Opsional" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Unsur Posko Terpadu (Hanya tampil untuk Terminal, Pelabuhan, Bandara, Jalan Raya, Faskes) -->
+            <div id="wrap_unsurPosko" class="mt-4 pt-4 border-t border-slate-100">
+              <label class="block text-xs font-semibold text-slate-600 mb-2">Unsur Posko Terpadu yang Hadir Saat Pemantauan:</label>
+              <div class="flex flex-wrap gap-3 text-sm">
+                <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-blue-50">
+                  <input type="checkbox" name="unsurPosko" value="Dishub/Perhubungan" class="rounded text-blue-600 focus:ring-blue-500"> Dishub/Perhubungan
+                </label>
+                <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-blue-50">
+                  <input type="checkbox" name="unsurPosko" value="Kesehatan" class="rounded text-blue-600 focus:ring-blue-500"> Kesehatan
+                </label>
+                <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-blue-50">
+                  <input type="checkbox" name="unsurPosko" value="Polri" class="rounded text-blue-600 focus:ring-blue-500"> Polri
+                </label>
+                <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-blue-50">
+                  <input type="checkbox" name="unsurPosko" value="TNI" class="rounded text-blue-600 focus:ring-blue-500"> TNI
+                </label>
+                <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-blue-50">
+                  <input type="checkbox" name="unsurPosko" value="Satpol PP" class="rounded text-blue-600 focus:ring-blue-500"> Satpol PP
+                </label>
+                <label class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-blue-50">
+                  <input type="checkbox" name="unsurPosko" value="Basarnas" class="rounded text-blue-600 focus:ring-blue-500"> Basarnas
+                </label>
+                <input type="text" id="f_unsurLainnya" placeholder="Lainnya (sebutkan)..." class="text-xs border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Khusus Lampiran 8 (Pasar) -->
+          <div id="wrap_tabelPasar" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+            <h3 class="text-sm font-bold text-blue-900 uppercase tracking-wider mb-1">I. Tabel Harga Bahan Pokok (Sembako)</h3>
+            <p class="text-xs text-slate-500 mb-4">Isi harga rata-rata dari minimal 3 pedagang. Harga acuan/HET sesuai ketentuan Badan Pangan Nasional/Pemda.</p>
+            <table class="w-full text-xs text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="p-2.5 font-semibold w-8">No</th>
+                  <th class="p-2.5 font-semibold">Komoditas</th>
+                  <th class="p-2.5 font-semibold w-20">Satuan</th>
+                  <th class="p-2.5 font-semibold w-32">Harga Acuan/HET (Rp)</th>
+                  <th class="p-2.5 font-semibold w-32">Harga di Pasar (Rp)</th>
+                  <th class="p-2.5 font-semibold w-36 text-center">Kesesuaian Harga</th>
+                  <th class="p-2.5 font-semibold w-32 text-center">Stok</th>
+                  <th class="p-2.5 font-semibold">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyPasar" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- Tabel Khusus Lampiran 9 (SPBU) -->
+          <div id="wrap_tabelSPBU" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+            <h3 class="text-sm font-bold text-blue-900 uppercase tracking-wider mb-1">I. Tabel Ketersediaan dan Harga BBM</h3>
+            <p class="text-xs text-slate-500 mb-4">Isi satu baris untuk setiap jenis BBM yang dijual di SPBU. Centang "Dibatasi" bila ada kuota/QR code/larangan jeriken.</p>
+            <table class="w-full text-xs text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="p-2.5 font-semibold w-8">No</th>
+                  <th class="p-2.5 font-semibold w-36">Jenis BBM</th>
+                  <th class="p-2.5 font-semibold w-28">Harga Papan (Rp/L)</th>
+                  <th class="p-2.5 font-semibold w-28">Perkiraan Stok (L)</th>
+                  <th class="p-2.5 font-semibold w-32">Sumber Informasi</th>
+                  <th class="p-2.5 font-semibold w-36">Status</th>
+                  <th class="p-2.5 font-semibold w-20 text-center">Dibatasi</th>
+                  <th class="p-2.5 font-semibold">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="tbodySPBU" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- Tabel Indikator Utama (Semua Lokus) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-100">
+              <h3 class="text-sm font-bold text-blue-900 uppercase tracking-wider" id="lbl_tabelIndikator">Tabel Indikator Pengawasan</h3>
+              <p class="text-[11px] text-slate-500">Petunjuk: Kolom <strong>Kondisi</strong> hanya diisi jika Ketersediaan = <strong>ADA</strong>.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse min-w-[780px]">
+                <thead>
+                  <tr class="bg-blue-900 text-white">
+                    <th class="p-2.5 font-semibold w-12 text-center rounded-tl-lg">No.</th>
+                    <th class="p-2.5 font-semibold">INDIKATOR</th>
+                    <th class="p-2.5 font-semibold w-40 text-center">KETERSEDIAAN</th>
+                    <th class="p-2.5 font-semibold w-40 text-center">KONDISI (Jika ADA)</th>
+                    <th class="p-2.5 font-semibold w-64">KETERANGAN / URAIAN</th>
+                    <th class="p-2.5 font-semibold w-36 text-center rounded-tr-lg">FOTO / DOKUMENTASI</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyIndikator" class="divide-y divide-slate-200">
+                  <!-- Baris indikator diisi dinamis -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Temuan Khusus & Wawancara -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Temuan Khusus / Catatan Pemantauan</label>
+              <textarea id="f_temuanKhusus" rows="3" placeholder="Catat hal penting di luar indikator (insiden, kasus, pengaduan langsung, praktik baik)..." class="w-full text-sm border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+            </div>
+            <div class="pt-4 border-t border-slate-100">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Wawancara Pengguna Layanan (Min. 3 Orang)</label>
+                  <p class="text-[11px] text-slate-500">Tambahkan baris wawancara sesuai jumlah responden yang ditemui di lapangan.</p>
+                </div>
+                <button type="button" onclick="addWawancaraRow()" class="self-start sm:self-auto px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Wawancara
+                </button>
+              </div>
+              <div id="wawancaraContainer" class="space-y-2.5">
+                <!-- Baris wawancara dinamis diisi oleh JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Form -->
+          <div class="flex flex-wrap items-center justify-end gap-3">
+            <button type="button" onclick="resetForm()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors">
+              Reset Form
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold shadow-sm flex items-center gap-2 transition-colors">
+              <i data-lucide="save" class="w-4 h-4"></i> Simpan Hasil Pemantauan
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: LAPORAN & REKAPITULASI                                       -->
+      <!-- =================================================================== -->
+      <section id="tab-laporan" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm no-print">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Laporan & Rekapitulasi Data Pengawasan</h2>
+              <p class="text-xs text-slate-500">Filter berdasarkan lokus pengawasan atau kota/kabupaten di Provinsi NTT.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="lapFilterLokus" onchange="renderLaporan()" class="text-sm border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="ALL">Semua Lokus (9)</option>
+              </select>
+              <button onclick="exportAllCSV()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-xl flex items-center gap-1.5 shadow-sm transition-colors">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Ekspor CSV
+              </button>
+              <button onclick="window.print()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium rounded-xl flex items-center gap-1.5 shadow-sm transition-colors">
+                <i data-lucide="printer" class="w-4 h-4"></i> Cetak
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Rekap -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase tracking-wider">
+                  <th class="p-3 font-semibold w-12 text-center">No</th>
+                  <th class="p-3 font-semibold">Tanggal</th>
+                  <th class="p-3 font-semibold">Lokus</th>
+                  <th class="p-3 font-semibold">Nama Lokasi</th>
+                  <th class="p-3 font-semibold">Kota/Kabupaten</th>
+                  <th class="p-3 font-semibold text-center">Ada / Tidak</th>
+                  <th class="p-3 font-semibold text-center">Baik / Kurang</th>
+                  <th class="p-3 font-semibold text-center">Foto</th>
+                  <th class="p-3 font-semibold text-center no-print">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyLaporan" class="divide-y divide-slate-100">
+                <!-- Diisi dinamis JS -->
+              </tbody>
+            </table>
+          </div>
+          <div id="laporanEmpty" class="hidden p-10 text-center text-slate-400">
+            <i data-lucide="inbox" class="w-10 h-10 mx-auto mb-2 opacity-50"></i>
+            <p class="text-sm font-medium">Belum ada data pengawasan yang tersimpan untuk filter ini.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+      &copy; 2026 Ombudsman Republik Indonesia Perwakilan Provinsi Nusa Tenggara Timur &bull; Instrumen Pengawasan Nataru 2026/2027
+    </footer>
+  </div>
+
+  <!-- Modal Detail Laporan -->
+  <div id="modalDetail" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-blue-900 text-white">
+        <div>
+          <h3 id="modalTitle" class="font-bold text-base">Detail Hasil Pengawasan</h3>
+          <p id="modalSubtitle" class="text-xs text-blue-200"></p>
+        </div>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-white/10 no-print">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 overflow-y-auto space-y-5 text-sm flex-1"></div>
+      <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 flex justify-end gap-2 no-print">
+        <button onclick="printModal()" class="px-4 py-2 bg-slate-800 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Halaman
+        </button>
+        <button onclick="closeModal()" class="px-4 py-2 border border-slate-300 bg-white text-slate-700 rounded-xl text-xs font-semibold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Integrasi Google Sheets (Apps Script) -->
+  <div id="modalGSheets" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-emerald-700 text-white">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="sheet" class="w-5 h-5"></i>
+          <div>
+            <h3 class="font-bold text-base">Hubungkan ke Database</h3>
+            <p class="text-xs text-emerald-100">Sinkronisasi otomatis menggunakan Google Apps Script</p>
+          </div>
+        </div>
+        <button onclick="closeGSheetsModal()" class="p-1.5 rounded-lg hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5 text-sm flex-1">
+        <!-- Input URL Web App -->
+        <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
+          <label class="block text-xs font-bold text-emerald-900 uppercase tracking-wider">URL Web App Google Apps Script</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="gsheetsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 text-xs border border-emerald-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <button type="button" onclick="saveGSheetsUrl()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors">Simpan URL</button>
+          </div>
+          <p id="gsheetsStatus" class="text-[11px] text-emerald-800 font-medium">Status: Belum terhubung</p>
+        </div>
+
+        <!-- Langkah-langkah -->
+        <div class="space-y-3 text-xs text-slate-700 leading-relaxed">
+          <h4 class="font-bold text-slate-900 text-sm">Langkah-Langkah Setup Otomatis:</h4>
+          <ol class="list-decimal list-inside space-y-2">
+            <li>Buat <strong>Google Spreadsheet</strong> baru di Google Drive Anda, lalu beri nama misalnya <code>Database Pengawasan Nataru 2026 NTT</code>.</li>
+            <li>Di dalam Spreadsheet, klik menu <strong>Ekstensi (Extensions) &rarr; Apps Script</strong>.</li>
+            <li>Hapus seluruh kode default di editor, lalu salin dan tempel kode di bawah ini:</li>
+          </ol>
+          <div class="relative">
+            <button type="button" onclick="copyAppsScriptCode()" class="absolute top-2 right-2 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-white text-[11px] rounded-md font-medium">Salin Kode</button>
+            <pre id="appsScriptCode" class="bg-slate-900 text-emerald-300 p-4 rounded-xl overflow-x-auto text-[11px] leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+
+  // Buat header otomatis jika baris 1 masih kosong
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "ID", "Timestamp", "Lokus", "Tanggal", "Nama Lokasi",
+      "Kota/Kabupaten", "Waktu Mulai", "Waktu Selesai",
+      "Unsur Posko", "Ada", "Tidak Ada", "Baik", "Kurang",
+      "Temuan Khusus", "Wawancara Pengguna"
+    ]);
+  }
+
+  sheet.appendRow([
+    data.id,
+    new Date(),
+    data.lokus,
+    data.tanggal,
+    data.namaLokasi,
+    data.kabkota,
+    data.waktuMulai,
+    data.waktuSelesai,
+    (data.unsurPosko || []).join(", "),
+    data.stats.ada,
+    data.stats.tidak,
+    data.stats.baik,
+    data.stats.kurang,
+    data.temuanKhusus,
+    data.wawancaraText
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          </div>
+          <ol class="list-decimal list-inside space-y-2" start="4">
+            <li>Klik ikon <strong>Simpan (Save)</strong>, lalu klik tombol <strong>Terapkan (Deploy) &rarr; Deployment baru (New deployment)</strong>.</li>
+            <li>Pilih jenis: <strong>Aplikasi web (Web app)</strong>.</li>
+            <li>Pada bagian <em>Execute as</em> pilih <strong>Me (Saya)</strong>, dan pada <em>Who has access</em> pilih <strong>Anyone (Siapa saja)</strong>.</li>
+            <li>Klik <strong>Deploy</strong>, izinkan akses jika diminta, lalu salin <strong>Web app URL</strong> yang muncul.</li>
+            <li>Tempel URL tersebut pada kolom di atas lalu klik <strong>Simpan URL</strong>. Setiap kali Anda menekan <em>Simpan Hasil Pemantauan</em>, data otomatis masuk ke Spreadsheet!</li>
+          </ol>
+        </div>
+      </div>
+      <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button onclick="closeGSheetsModal()" class="px-4 py-2 border border-slate-300 bg-white text-slate-700 rounded-xl text-xs font-semibold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DEFINISI 9 LOKUS PENGAWASAN (Sesuai Instrumen PDF, tanpa Stasiun)
+    // -----------------------------------------------------------------------
+    const LOKUS_CONFIG = {
+      terminal: {
+        id: 'terminal',
+        lampiran: 'Lampiran 1',
+        nama: 'Terminal',
+        icon: 'bus',
+        color: '#2563eb',
+        hasPosko: true,
+        labelLokasi: 'Nama Terminal',
+        labelExtra: 'Catatan Awal / Operator',
+        items: [
+          { section: 'A. PELAYANAN TRANSPORTASI DAN MOBILITAS MASYARAKAT' },
+          { id: '1a', no: '1.a', text: 'Sarana & prasarana memadai: Ruang tunggu' },
+          { id: '1b', no: '1.b', text: 'Sarana & prasarana memadai: Toilet' },
+          { id: '1c', no: '1.c', text: 'Sarana & prasarana memadai: Musala/Masjid' },
+          { id: '1d', no: '1.d', text: 'Sarana & prasarana memadai: Ruang laktasi' },
+          { id: '1e', no: '1.e', text: 'Sarana & prasarana memadai: P3K' },
+          { id: '1f', no: '1.f', text: 'Sarana & prasarana memadai: Area bermain anak' },
+          { id: '1g', no: '1.g', text: 'Sarana & prasarana memadai: APAR' },
+          { id: '2', no: '2', text: 'Apakah tersedia jalur evakuasi untuk penanganan keadaan darurat?' },
+          { id: '3', no: '3', text: 'Apakah terdapat mekanisme penanganan apabila terjadi penumpukan penumpang di terminal?', hint: 'Perkiraan jumlah penumpang' },
+          { id: '4', no: '4', text: 'Apakah tersedia loket dan petugas informasi?' },
+          { id: '5', no: '5', text: 'Apakah informasi perjalanan (jadwal, pengumuman, penunjuk arah, petugas informasi) jelas dan terbarui?' },
+          { id: '6', no: '6', text: 'Apakah terdapat mekanisme penanganan barang hilang dan ditemukan (lost and found)?' },
+          { id: '7', no: '7', text: 'Apakah terdapat mekanisme pengaturan terkait penumpukan kendaraan pengantar dan penjemput di area parkir?' },
+          { id: '8', no: '8', text: 'Apakah terdapat bus dengan jumlah penumpang melebihi kapasitas tempat duduk?', hint: 'Jumlah bus kelebihan muatan' },
+          { id: '9', no: '9', text: 'Apakah antrean dan penjualan tiket berjalan tertib?' },
+          { id: '10', no: '10', text: 'Apakah terjadi keterlambatan atau pembatalan keberangkatan bus?', hint: 'Jumlah terlambat/dibatalkan & lama' },
+          { id: '11', no: '11', text: 'Apakah terdapat penumpang terlantar?', hint: 'Jumlah penumpang terlantar' },
+          { id: '12', no: '12', text: 'Apakah tarif yang dikenakan sesuai ketentuan?', hint: 'Jumlah temuan, PO, trayek, tarif' },
+          { section: 'B. RAMP CHECK' },
+          { id: '13a', no: '13.a', text: 'Ramp check bus sebelum berangkat: SIM', hint: 'Jumlah diperiksa / tidak laik' },
+          { id: '13b', no: '13.b', text: 'Ramp check bus sebelum berangkat: STNK' },
+          { id: '13c', no: '13.c', text: 'Ramp check bus sebelum berangkat: Uji KIR' },
+          { id: '13d', no: '13.d', text: 'Ramp check bus sebelum berangkat: Alat pemecah kaca' },
+          { id: '13e', no: '13.e', text: 'Ramp check bus sebelum berangkat: P3K' },
+          { id: '13f', no: '13.f', text: 'Ramp check bus sebelum berangkat: APAR' },
+          { id: '14', no: '14', text: 'Apakah tersedia petugas ramp check?', hint: 'Jumlah petugas ramp check' },
+          { id: '15', no: '15', text: 'Apakah pengemudi menjalani pemeriksaan kesehatan (termasuk tes urine)?', hint: 'Jumlah diperiksa & tidak lolos' },
+          { section: 'C. POSKO TERPADU (PERHUBUNGAN, KESEHATAN, DAN PENGAMANAN)' },
+          { id: '16', no: '16', text: 'Apakah informasi terkait posko kesehatan, keamanan, atau terpadu mudah ditemukan?' },
+          { id: '17a', no: '17.a', text: 'Layanan kesehatan di posko terpadu: Petugas kesehatan/tenaga medis', hint: 'Jumlah petugas & instansi' },
+          { id: '17b', no: '17.b', text: 'Layanan kesehatan di posko terpadu: Obat-obatan' },
+          { id: '17c', no: '17.c', text: 'Layanan kesehatan di posko terpadu: Ambulans' },
+          { id: '17d', no: '17.d', text: 'Layanan kesehatan di posko terpadu: Mekanisme rujukan' },
+          { id: '18', no: '18', text: 'Apakah posko kesehatan/tenaga medis beroperasi 24 jam selama masa Nataru?', hint: 'Jam operasional; unsur hadir' },
+          { id: '19', no: '19', text: 'Apakah fasilitas kesehatan yang disediakan untuk pemudik tidak dipungut biaya?' },
+          { id: '20', no: '20', text: 'Apakah tersedia petugas pengamanan di posko terpadu?', hint: 'Jumlah & unsur pengamanan' },
+          { id: '21', no: '21', text: 'Apakah dilakukan patroli rutin?', hint: 'Frekuensi patroli (kali)' },
+          { id: '22', no: '22', text: 'Apakah tersedia prosedur penanganan keadaan darurat?' },
+          { id: '23', no: '23', text: 'Apakah posko keamanan/petugas keamanan beroperasi 24 jam selama masa Nataru?' }
+        ]
+      },
+      pelabuhan: {
+        id: 'pelabuhan',
+        lampiran: 'Lampiran 3',
+        nama: 'Pelabuhan',
+        icon: 'ship',
+        color: '#0284c7',
+        hasPosko: true,
+        labelLokasi: 'Nama Pelabuhan',
+        labelExtra: 'Jenis (Laut/Penyeberangan)',
+        items: [
+          { section: 'A. PELAYANAN TRANSPORTASI DAN MOBILITAS MASYARAKAT' },
+          { id: '1a', no: '1.a', text: 'Fasilitas memadai: Ruang tunggu/dermaga' },
+          { id: '1b', no: '1.b', text: 'Fasilitas memadai: Toilet' },
+          { id: '1c', no: '1.c', text: 'Fasilitas memadai: Mushola/Masjid' },
+          { id: '1d', no: '1.d', text: 'Fasilitas memadai: Ruang laktasi' },
+          { id: '1e', no: '1.e', text: 'Fasilitas memadai: P3K' },
+          { id: '1f', no: '1.f', text: 'Fasilitas memadai: Area bermain anak' },
+          { id: '1g', no: '1.g', text: 'Fasilitas memadai: APAR' },
+          { id: '1h', no: '1.h', text: 'Fasilitas memadai: Area penyangga kendaraan' },
+          { id: '1i', no: '1.i', text: 'Fasilitas memadai: Kebersihan' },
+          { id: '2', no: '2', text: 'Apakah tersedia jalur evakuasi untuk penanganan keadaan darurat?' },
+          { id: '3', no: '3', text: 'Apakah antrean penumpang dan kendaraan dikendalikan (buffer zone/sistem antrean)?', hint: 'Perkiraan panjang antrean (km)' },
+          { id: '4', no: '4', text: 'Apakah tersedia loket dan petugas informasi?' },
+          { id: '5', no: '5', text: 'Apakah informasi perjalanan (jadwal, pengumuman, penunjuk arah) jelas dan terbarui?' },
+          { id: '6', no: '6', text: 'Apakah terdapat mekanisme penanganan barang hilang dan ditemukan (lost and found)?' },
+          { id: '7', no: '7', text: 'Apakah terdapat mekanisme pengaturan penumpukan kendaraan pengantar/penjemput di area parkir?' },
+          { id: '8', no: '8', text: 'Apakah antrean dan penjualan tiket berjalan tertib?' },
+          { id: '9', no: '9', text: 'Apakah jumlah penumpang dan kendaraan sesuai kapasitas dan manifest?', hint: 'Penumpang eksisting vs manifest' },
+          { id: '10', no: '10', text: 'Apakah terjadi keterlambatan atau pembatalan pelayaran (termasuk karena cuaca)?', hint: 'Jumlah terlambat/dibatalkan' },
+          { id: '11', no: '11', text: 'Apakah penumpang terlantar ditangani (akomodasi, konsumsi, alih moda/jadwal)?', hint: 'Jumlah penumpang terlantar' },
+          { id: '12', no: '12', text: 'Apakah tarif yang dikenakan sesuai ketentuan?', hint: 'Informasi ketidaksesuaian tarif' },
+          { id: '13', no: '13', text: 'Apakah diskon Nataru dilaksanakan sesuai ketentuan?', hint: 'Jumlah tiket diskon tersedia/terjual' },
+          { section: 'B. RAMP CHECK' },
+          { id: '14a', no: '14.a', text: 'Ramp check kapal sebelum berlayar: Sertifikat kelaikan & izin berlayar', hint: 'Jumlah diperiksa / tidak laik' },
+          { id: '14b', no: '14.b', text: 'Ramp check kapal: Pelampung (sesuai jumlah penumpang)' },
+          { id: '14c', no: '14.c', text: 'Ramp check kapal: Rakit penolong' },
+          { id: '14d', no: '14.d', text: 'Ramp check kapal: Sekoci' },
+          { id: '14e', no: '14.e', text: 'Ramp check kapal: APAR (belum kadaluarsa)' },
+          { id: '14f', no: '14.f', text: 'Ramp check kapal: P3K (belum kadaluarsa)' },
+          { id: '15', no: '15', text: 'Apakah tersedia petugas ramp check?', hint: 'Jumlah petugas ramp check' },
+          { id: '16', no: '16', text: 'Apakah awak kapal telah menjalani pemeriksaan kesehatan?', hint: 'Jumlah yang tidak diperiksa' },
+          { id: '17', no: '17', text: 'Apakah tersedia petugas pemeriksa kesehatan awak kapal?', hint: 'Jumlah petugas' },
+          { id: '18', no: '18', text: 'Apakah informasi cuaca/gelombang dipantau dan dijadikan dasar keberangkatan?' },
+          { section: 'C. POSKO TERPADU (PERHUBUNGAN, KESEHATAN, DAN PENGAMANAN)' },
+          { id: '19', no: '19', text: 'Apakah informasi terkait posko kesehatan, keamanan, atau terpadu mudah ditemukan?', hint: 'Jam operasional; unsur hadir' },
+          { id: '20a', no: '20.a', text: 'Layanan kesehatan posko: Petugas kesehatan/tenaga medis', hint: 'Jumlah petugas & instansi' },
+          { id: '20b', no: '20.b', text: 'Layanan kesehatan posko: Obat-obatan' },
+          { id: '20c', no: '20.c', text: 'Layanan kesehatan posko: Ambulans' },
+          { id: '20d', no: '20.d', text: 'Layanan kesehatan posko: Tempat tidur' },
+          { id: '20e', no: '20.e', text: 'Layanan kesehatan posko: Mekanisme rujukan' },
+          { id: '21', no: '21', text: 'Apakah posko kesehatan/tenaga medis beroperasi 24 jam selama Nataru?' },
+          { id: '22', no: '22', text: 'Apakah fasilitas kesehatan bagi pemudik tidak dipungut biaya?' },
+          { id: '23', no: '23', text: 'Apakah tersedia petugas pengamanan di posko terpadu?', hint: 'Jumlah & unsur pengamanan' },
+          { id: '24', no: '24', text: 'Apakah dilakukan patroli rutin?', hint: 'Frekuensi patroli (kali)' },
+          { id: '25', no: '25', text: 'Apakah tersedia prosedur penanganan keadaan darurat?' },
+          { id: '26', no: '26', text: 'Apakah tersedia tim SAR jika terdapat keadaan darurat?' },
+          { id: '27', no: '27', text: 'Apakah terjadi kecelakaan/insiden keselamatan selama pemantauan, dan ditangani cepat?', hint: 'Jumlah kejadian' },
+          { id: '28', no: '28', text: 'Apakah posko keamanan/petugas keamanan beroperasi 24 jam selama Nataru?' }
+        ]
+      },
+      bandara: {
+        id: 'bandara',
+        lampiran: 'Lampiran 4',
+        nama: 'Bandara',
+        icon: 'plane',
+        color: '#4f46e5',
+        hasPosko: true,
+        labelLokasi: 'Nama Bandara',
+        labelExtra: 'Operator / Pengelola',
+        items: [
+          { section: 'A. PELAYANAN TRANSPORTASI DAN MOBILITAS MASYARAKAT' },
+          { id: '1a', no: '1.a', text: 'Fasilitas bandara memadai: Ruang tunggu' },
+          { id: '1b', no: '1.b', text: 'Fasilitas bandara memadai: Toilet' },
+          { id: '1c', no: '1.c', text: 'Fasilitas bandara memadai: Mushola/Masjid' },
+          { id: '1d', no: '1.d', text: 'Fasilitas bandara memadai: Ruang laktasi' },
+          { id: '1e', no: '1.e', text: 'Fasilitas bandara memadai: P3K' },
+          { id: '1f', no: '1.f', text: 'Fasilitas bandara memadai: Area bermain anak' },
+          { id: '1g', no: '1.g', text: 'Fasilitas bandara memadai: APAR' },
+          { id: '1h', no: '1.h', text: 'Fasilitas bandara memadai: Ruang khusus merokok' },
+          { id: '1i', no: '1.i', text: 'Fasilitas bandara memadai: Kebersihan' },
+          { id: '2', no: '2', text: 'Apakah tersedia jalur evakuasi untuk penanganan keadaan darurat?' },
+          { id: '3', no: '3', text: 'Apakah arus penumpang tertangani tanpa penumpukan berlebih?', hint: 'Perkiraan jumlah penumpang' },
+          { id: '4', no: '4', text: 'Apakah tersedia loket dan petugas informasi?' },
+          { id: '5', no: '5', text: 'Apakah informasi perjalanan (jadwal, pengumuman, penunjuk arah) jelas dan terbarui?' },
+          { id: '6', no: '6', text: 'Apakah terdapat mekanisme penanganan barang hilang dan ditemukan (lost and found)?' },
+          { id: '7', no: '7', text: 'Apakah terdapat mekanisme pengaturan penumpukan kendaraan pengantar/penjemput di area parkir?' },
+          { id: '8', no: '8', text: 'Apakah terjadi keterlambatan (delay) atau pembatalan penerbangan?', hint: 'Jumlah delay / dibatalkan' },
+          { id: '9', no: '9', text: 'Apakah pengembalian dana dan kompensasi keterlambatan/pembatalan diberikan sesuai ketentuan?', hint: 'Jumlah penumpang menerima refund' },
+          { id: '10', no: '10', text: 'Apakah penumpang terlantar ditangani (akomodasi, konsumsi, alih moda/jadwal)?', hint: 'Jumlah penumpang terlantar' },
+          { id: '11', no: '11', text: 'Apakah terdapat tarif yang melampaui tarif batas atas?', hint: 'Info ketidaksesuaian tarif' },
+          { id: '12', no: '12', text: 'Apakah diskon Nataru dilaksanakan sesuai ketentuan?', hint: 'Jumlah tiket diskon tersedia/terjual' },
+          { section: 'B. RAMP CHECK' },
+          { id: '13', no: '13', text: 'Apakah ramp check (pemeriksaan laik terbang) pesawat dilakukan?', hint: 'Min. 2 maskapai berbeda' },
+          { id: '14', no: '14', text: 'Apakah tersedia petugas ramp check?', hint: 'Jumlah petugas ramp check' },
+          { id: '15', no: '15', text: 'Apakah awak pesawat (pilot, pramugari) menjalani pemeriksaan kesehatan?', hint: 'Jumlah yang tidak diperiksa' },
+          { section: 'C. POSKO TERPADU (PERHUBUNGAN, KESEHATAN, DAN PENGAMANAN)' },
+          { id: '16', no: '16', text: 'Apakah informasi terkait posko kesehatan, keamanan, atau terpadu mudah ditemukan?', hint: 'Jam operasional; unsur hadir' },
+          { id: '17a', no: '17.a', text: 'Layanan kesehatan posko: Petugas kesehatan/tenaga medis', hint: 'Jumlah petugas & instansi' },
+          { id: '17b', no: '17.b', text: 'Layanan kesehatan posko: Obat-obatan' },
+          { id: '17c', no: '17.c', text: 'Layanan kesehatan posko: Ambulans' },
+          { id: '17d', no: '17.d', text: 'Layanan kesehatan posko: Mekanisme rujukan' },
+          { id: '18', no: '18', text: 'Apakah posko kesehatan/tenaga medis beroperasi 24 jam selama Nataru?' },
+          { id: '19', no: '19', text: 'Apakah fasilitas kesehatan bagi pemudik tidak dipungut biaya?' },
+          { id: '20', no: '20', text: 'Apakah tersedia petugas pengamanan di posko terpadu?', hint: 'Jumlah & unsur pengamanan' },
+          { id: '21', no: '21', text: 'Apakah dilakukan patroli rutin?', hint: 'Frekuensi patroli (kali)' },
+          { id: '22', no: '22', text: 'Apakah tersedia prosedur penanganan keadaan darurat?' },
+          { id: '23', no: '23', text: 'Apakah tersedia PKP-PK (Pertolongan Kecelakaan Penerbangan & Damkar) siaga?' },
+          { id: '24', no: '24', text: 'Apakah posko keamanan/petugas keamanan beroperasi 24 jam selama Nataru?' }
+        ]
+      },
+      jalan: {
+        id: 'jalan',
+        lampiran: 'Lampiran 5',
+        nama: 'Jalan Raya',
+        icon: 'route',
+        color: '#475569',
+        hasPosko: true,
+        labelLokasi: 'Nama Ruas Jalan / Rest Area',
+        labelExtra: 'Titik / KM Pemantauan',
+        items: [
+          { section: 'A. PELAYANAN REST AREA' },
+          { id: '1', no: '1', text: 'Apakah rest area tersedia dengan kapasitas parkir yang memadai?' },
+          { id: '2', no: '2', text: 'Apakah terdapat mekanisme jika terjadi penumpukan parkir?' },
+          { id: '3', no: '3', text: 'Apakah rest area tersedia dengan toilet yang memadai?' },
+          { id: '4', no: '4', text: 'Apakah rest area tersedia dengan tempat ibadah yang memadai?' },
+          { id: '5', no: '5', text: 'Apakah SPBU dan/atau SPKLU tersedia dan berfungsi?', hint: 'Jumlah SPBU/SPKLU' },
+          { id: '6', no: '6', text: 'Apakah informasi lalu lintas (VMS, rambu, radio/aplikasi, call center 24 jam) jelas dan real-time?' },
+          { id: '7', no: '7', text: 'Apakah diskon tarif tol/insentif Nataru dilaksanakan sesuai ketentuan?' },
+          { section: 'B. POSKO TERPADU (PERHUBUNGAN, KESEHATAN, DAN PENGAMANAN)' },
+          { id: '8', no: '8', text: 'Apakah posko Terpadu Dishub-Kesehatan-Pengamanan tersedia dan mudah ditemukan?', hint: 'Jam operasional; unsur hadir' },
+          { id: '9a', no: '9.a', text: 'Layanan kesehatan posko: Petugas kesehatan/tenaga medis', hint: 'Jumlah petugas & instansi' },
+          { id: '9b', no: '9.b', text: 'Layanan kesehatan posko: Obat-obatan' },
+          { id: '9c', no: '9.c', text: 'Layanan kesehatan posko: Ambulans' },
+          { id: '9d', no: '9.d', text: 'Layanan kesehatan posko: Mekanisme rujukan' },
+          { id: '10', no: '10', text: 'Apakah posko kesehatan/tenaga medis beroperasi 24 jam selama Nataru?' },
+          { id: '11', no: '11', text: 'Apakah fasilitas kesehatan bagi pemudik tidak dipungut biaya?' },
+          { id: '12', no: '12', text: 'Apakah tersedia petugas pengamanan di posko terpadu?', hint: 'Jumlah & unsur pengamanan' },
+          { id: '13', no: '13', text: 'Apakah tersedia prosedur penanganan keadaan darurat?' },
+          { id: '14', no: '14', text: 'Apakah posko keamanan/petugas keamanan beroperasi 24 jam selama Nataru?' },
+          { section: 'C. KEAMANAN, KETERTIBAN, DAN KESELAMATAN DI JALAN RAYA/TOL' },
+          { id: '15', no: '15', text: 'Apakah terdapat informasi rekayasa lalu lintas (contraflow, one way, buka-tutup)?', hint: 'Panjang antrean (km)' },
+          { id: '16', no: '16', text: 'Apakah tersedia petugas pengatur di titik padat/rawan?', hint: 'Unsur petugas (Polri/Dishub)' },
+          { id: '17', no: '17', text: 'Apakah pembatasan angkutan barang dan penindakan ODOL selama Nataru dipatuhi?', hint: 'Jumlah pelanggaran' },
+          { id: '18', no: '18', text: 'Apakah kondisi jalan baik, rambu, marka, dan penerangan memadai?', hint: 'Jumlah titik rusak/pekerjaan' },
+          { id: '19', no: '19', text: 'Apakah kesiapsiagaan bencana tersedia (peta titik rawan BMKG, jalur evakuasi alternatif)?' },
+          { id: '20', no: '20', text: 'Bagaimana ketersediaan Derek dan Ambulans?' }
+        ]
+      },
+      keramaian: {
+        id: 'keramaian',
+        lampiran: 'Lampiran 6',
+        nama: 'Pusat Keramaian',
+        icon: 'users',
+        color: '#9333ea',
+        hasPosko: false,
+        labelLokasi: 'Nama Lokasi Keramaian',
+        labelExtra: 'Jenis (Mal/Wisata/Alun-alun)',
+        items: [
+          { section: 'A. PERENCANAAN, KOORDINASI, DAN PERSONEL PENGAMANAN' },
+          { id: '1', no: '1', text: 'Apakah rencana pengamanan/SOP penanganan kerumunan Nataru tersedia dan dipedomani?' },
+          { id: '2', no: '2', text: 'Apakah koordinasi antara Polri, Pemda, dan pengelola lokasi dilakukan sebelum dan saat kegiatan?', hint: 'Bentuk koordinasi' },
+          { id: '3', no: '3', text: 'Siapakah penanggung jawab pengamanan yang jelas dan dapat dihubungi?', hint: 'Nama dan kontak' },
+          { id: '4', no: '4', text: 'Apakah command center/sistem komunikasi terpadu (HT) digunakan petugas selama kegiatan?' },
+          { id: '5', no: '5', text: 'Apakah jumlah personel pengamanan sesuai rencana?', hint: 'Hadir / rencana' },
+          { id: '6', no: '6', text: 'Apakah personel ditempatkan di titik rawan kepadatan/kerumunan?' },
+          { id: '7', no: '7', text: 'Apakah jadwal shift jaga menjamin pengamanan selama seluruh rangkaian kegiatan?' },
+          { id: '8', no: '8', text: 'Apakah personel telah mendapat briefing dan berperlengkapan memadai (HT, rompi, senter, APAR)?' },
+          { section: 'B. PENGAMANAN AREA DAN PENGENDALIAN KERUMUNAN' },
+          { id: '9', no: '9', text: 'Apakah kapasitas lokasi dipantau untuk mencegah overcrowding?', hint: 'Perkiraan jumlah pengunjung' },
+          { id: '10', no: '10', text: 'Apakah kepadatan pengunjung dipantau petugas/sistem secara real time?' },
+          { id: '11', no: '11', text: 'Apakah arus masuk dan keluar pengunjung diatur dengan jelas?' },
+          { id: '12', no: '12', text: 'Apakah terdapat perimeter yang diamankan (pembatas area, jalur masuk-keluar)?' },
+          { id: '13', no: '13', text: 'Apakah ada rencana kontingensi bila terjadi lonjakan massa?' },
+          { id: '14', no: '14', text: 'Apakah ada tahapan eskalasi penanganan bila kerumunan tidak terkendali?' },
+          { id: '15', no: '15', text: 'Apakah PKL ditertibkan sehingga tidak mengganggu sirkulasi dan jalur darurat?' },
+          { id: '16', no: '16', text: 'Apakah pengawasan petasan/kembang api dan aktivitas berbahaya dilakukan secara aktif?' },
+          { id: '17', no: '17', text: 'Apakah penerangan memadai, terutama di titik rawan kecelakaan dan kejahatan?' },
+          { id: '18', no: '18', text: 'Apakah CCTV di area keramaian berfungsi?' },
+          { id: '19', no: '19', text: 'Apakah pencegahan kriminalitas (pencopetan, kehilangan) berjalan dan laporannya ditangani?', hint: 'Jumlah laporan masuk' },
+          { id: '20', no: '20', text: 'Apakah tersedia prosedur penanganan anak hilang/terpisah dari keluarga?' },
+          { id: '21', no: '21', text: 'Apakah lalu lintas dan parkir diatur sehingga akses kendaraan darurat tidak terhalang?' },
+          { section: 'C. KESELAMATAN DAN PENANGANAN DARURAT' },
+          { id: '22', no: '22', text: 'Apakah jalur evakuasi ditandai jelas dan tidak terhalang?' },
+          { id: '23', no: '23', text: 'Apakah pos pertolongan pertama/ambulans siaga dan mudah diakses?' },
+          { id: '24', no: '24', text: 'Apakah prosedur darurat (kebakaran, kerumunan, ancaman keamanan) tersedia dan dipahami?' }
+        ]
+      },
+      gereja: {
+        id: 'gereja',
+        lampiran: 'Lampiran 7',
+        nama: 'Gereja',
+        icon: 'church',
+        color: '#b45309',
+        hasPosko: false,
+        labelLokasi: 'Nama Gereja / Katedral',
+        labelExtra: 'Jadwal Misa yang Dipantau',
+        items: [
+          { section: 'A. PERENCANAAN, KOORDINASI, DAN PERSONEL PENGAMANAN' },
+          { id: '1', no: '1', text: 'Apakah rencana pengamanan Natal/SOP pengamanan tersedia dan dipedomani?' },
+          { id: '2', no: '2', text: 'Apakah pertemuan koordinasi Polri, Pemda, dan pengelola gereja dilakukan sebelum ibadah?', hint: 'Waktu/bentuk koordinasi' },
+          { id: '3', no: '3', text: 'Apakah koordinasi berlanjut selama pelaksanaan ibadah?' },
+          { id: '4', no: '4', text: 'Apakah ada penanggung jawab pengamanan dari Polri/TNI dan gereja yang dapat dihubungi?', hint: 'Nama dan kontak' },
+          { id: '5', no: '5', text: 'Apakah sistem komunikasi (HT/grup koordinasi) digunakan petugas selama ibadah?' },
+          { id: '6', no: '6', text: 'Apakah jumlah personel pengamanan (Polri/TNI/Satpam/relawan) sesuai rencana?', hint: 'Hadir / rencana' },
+          { id: '7', no: '7', text: 'Apakah personel ditempatkan di titik penting (pintu masuk, parkir, sekitar gereja)?' },
+          { id: '8', no: '8', text: 'Apakah jadwal jaga menjamin pengamanan selama seluruh rangkaian misa, termasuk malam hari?' },
+          { id: '9', no: '9', text: 'Apakah personel telah mendapat briefing dan berperlengkapan memadai (HT, rompi, senter, APAR)?' },
+          { section: 'B. PENGAMANAN AREA DAN PENGENDALIAN JEMAAT' },
+          { id: '10', no: '10', text: 'Apakah pemeriksaan keamanan (sweeping area sebelum misa, pemeriksaan tas/barang) dilakukan?' },
+          { id: '11', no: '11', text: 'Apakah terdapat metal detector?' },
+          { id: '12', no: '12', text: 'Apakah perimeter gereja diamankan (pagar/pembatas, jalur masuk-keluar tertata)?' },
+          { id: '13', no: '13', text: 'Apakah CCTV dan penerangan di sekitar gereja berfungsi?' },
+          { id: '14', no: '14', text: 'Apakah pengawasan petasan/aktivitas berbahaya di sekitar gereja dilakukan?' },
+          { id: '15', no: '15', text: 'Apakah pencegahan kriminalitas (pencopetan, kehilangan barang/kendaraan) berjalan?' },
+          { id: '16', no: '16', text: 'Apakah pengaturan arus masuk dan keluar jemaat jelas?' },
+          { id: '17', no: '17', text: 'Apakah tersedia SOP pencegahan dan penanganan overcrowding?' },
+          { id: '18', no: '18', text: 'Apakah kepadatan jemaat dipantau petugas/sistem secara real time?', hint: 'Perkiraan jumlah jemaat' },
+          { id: '19', no: '19', text: 'Apakah lalu lintas dan parkir diatur sehingga akses kendaraan darurat tidak terhalang?' },
+          { id: '20', no: '20', text: 'Apakah semua jalur evakuasi ditandai jelas dan dipastikan tidak terhalang?' }
+        ]
+      },
+      pasar: {
+        id: 'pasar',
+        lampiran: 'Lampiran 8',
+        nama: 'Pasar',
+        icon: 'shopping-basket',
+        color: '#059669',
+        hasPosko: false,
+        hasPasarTable: true,
+        labelLokasi: 'Nama Pasar',
+        labelExtra: 'Jenis (Tradisional/Modern)',
+        items: [
+          { section: 'II. INDIKATOR PELAYANAN DAN PENGAWASAN PASAR' },
+          { id: '1', no: '1', text: 'Apakah harga acuan/HET diketahui dan dipahami pedagang?' },
+          { id: '2', no: '2', text: 'Apakah ada kenaikan harga yang tidak wajar dibanding hari/pekan sebelumnya?', hint: 'Komoditas & kenaikannya' },
+          { id: '3', no: '3', text: 'Apakah pengawasan harga dilakukan oleh Pemda/Disperindag/Satgas Pangan di pasar?', hint: 'Instansi & kegiatan' },
+          { id: '4', no: '4', text: 'Apakah operasi pasar/pasar murah dilaksanakan bila harga naik?' },
+          { id: '5', no: '5', text: 'Apakah pengelola atau petugas pasar hadir selama masa libur?' }
+        ]
+      },
+      spbu: {
+        id: 'spbu',
+        lampiran: 'Lampiran 9',
+        nama: 'SPBU',
+        icon: 'fuel',
+        color: '#dc2626',
+        hasPosko: false,
+        hasSPBUTable: true,
+        labelLokasi: 'Nama / Nomor SPBU',
+        labelExtra: 'Alamat / Arah Jalur',
+        items: [
+          { section: 'II. INDIKATOR PELAYANAN SPBU' },
+          { id: '1', no: '1', text: 'Apakah seluruh jenis BBM yang biasa dijual tersedia (tidak kosong) saat pemantauan?', hint: 'Jenis BBM kosong/terbatas' },
+          { id: '2', no: '2', text: 'Apakah informasi waktu suplai terakhir dan jadwal suplai berikutnya tersedia?', hint: 'Waktu suplai' },
+          { id: '3', no: '3', text: 'Apakah terdapat kendala distribusi/pasokan BBM ke SPBU?', hint: 'Kendala & penjelasan' },
+          { id: '4', no: '4', text: 'Apakah terdapat pembatasan pembelian BBM (kuota, QR code, larangan jeriken) dan diinformasikan?', hint: 'Bentuk pembatasan' },
+          { id: '5', no: '5', text: 'Apakah terjadi antrean kendaraan di SPBU?', hint: 'Jumlah & waktu tunggu (menit)' },
+          { id: '6', no: '6', text: 'Apakah seluruh dispenser/nozzle berfungsi dan jumlah operator memadai?', hint: 'Berfungsi/total; jml operator' },
+          { id: '7', no: '7', text: 'Apakah SPBU beroperasi sesuai jam operasional (termasuk 24 jam bila ditetapkan)?', hint: 'Jam operasional' },
+          { id: '8', no: '8', text: 'Apakah fasilitas pendukung (toilet, tempat ibadah, area istirahat) bersih dan berfungsi?' },
+          { id: '9', no: '9', text: 'Apakah sarana keselamatan (APAR, rambu larangan merokok/ponsel) tersedia dan dipatuhi?' },
+          { id: '10', no: '10', text: 'Apakah kanal pengaduan konsumen aktif dan mudah diakses (call center/WA/QR/kotak saran)?' }
+        ]
+      },
+      faskes: {
+        id: 'faskes',
+        lampiran: 'Lampiran 10',
+        nama: 'Faskes',
+        icon: 'hospital',
+        color: '#0d9488',
+        hasPosko: true,
+        labelLokasi: 'Nama Faskes (RS/Puskesmas)',
+        labelExtra: 'Jenis Faskes',
+        items: [
+          { section: 'A. PELAYANAN KESEHATAN' },
+          { id: '1a', no: '1.a', text: 'Fasilitas Faskes memadai: Ruang tunggu' },
+          { id: '1b', no: '1.b', text: 'Fasilitas Faskes memadai: Toilet' },
+          { id: '1c', no: '1.c', text: 'Fasilitas Faskes memadai: Mushola/Masjid' },
+          { id: '1d', no: '1.d', text: 'Fasilitas Faskes memadai: Ruang laktasi' },
+          { id: '1e', no: '1.e', text: 'Fasilitas Faskes memadai: P3K' },
+          { id: '1f', no: '1.f', text: 'Fasilitas Faskes memadai: Area bermain anak' },
+          { id: '1g', no: '1.g', text: 'Fasilitas Faskes memadai: APAR' },
+          { id: '2', no: '2', text: 'Apakah tersedia jalur evakuasi untuk penanganan keadaan darurat?' },
+          { id: '3', no: '3', text: 'Apakah terdapat mekanisme penanganan apabila terjadi penumpukan pasien di Faskes?', hint: 'Perkiraan jumlah pasien' },
+          { id: '4', no: '4', text: 'Apakah tersedia loket dan petugas informasi?' },
+          { id: '5a', no: '5.a', text: 'Ketersediaan Tenaga Kesehatan: Perawat' },
+          { id: '5b', no: '5.b', text: 'Ketersediaan Tenaga Kesehatan: Dokter' },
+          { id: '5c', no: '5.c', text: 'Ketersediaan Tenaga Kesehatan: Dokter Spesialis' },
+          { id: '5d', no: '5.d', text: 'Ketersediaan Tenaga Kesehatan: Dokter UGD' },
+          { id: '6', no: '6', text: 'Ketersediaan obat dan alat medis?' },
+          { section: 'B. POSKO TERPADU (PERHUBUNGAN, KESEHATAN, DAN PENGAMANAN)' },
+          { id: '17', no: '17', text: 'Apakah informasi terkait posko kesehatan, keamanan, atau terpadu mudah ditemukan?', hint: 'Jam operasional; unsur hadir' },
+          { id: '18a', no: '18.a', text: 'Layanan kesehatan posko: Petugas kesehatan/tenaga medis', hint: 'Jumlah petugas & instansi' },
+          { id: '18b', no: '18.b', text: 'Layanan kesehatan posko: Obat-obatan' },
+          { id: '18c', no: '18.c', text: 'Layanan kesehatan posko: Ambulans' },
+          { id: '18d', no: '18.d', text: 'Layanan kesehatan posko: Mekanisme rujukan' },
+          { id: '19', no: '19', text: 'Apakah posko kesehatan/tenaga medis beroperasi 24 jam selama Nataru?' },
+          { id: '20', no: '20', text: 'Apakah fasilitas kesehatan bagi pemudik tidak dipungut biaya?' }
+        ]
+      }
+    };
+
+    const KOMODITAS_PASAR = [
+      { name: 'Beras premium', unit: 'kg', defaultHet: '14900' },
+      { name: 'Beras medium', unit: 'kg', defaultHet: '13500' },
+      { name: 'Beras SPHP', unit: 'kg', defaultHet: '12500' },
+      { name: 'Minyak goreng curah', unit: 'liter', defaultHet: '' },
+      { name: 'Minyakita', unit: 'liter', defaultHet: '15700' },
+      { name: 'Gula pasir', unit: 'kg', defaultHet: '18500' },
+      { name: 'Tepung terigu', unit: 'kg', defaultHet: '' },
+      { name: 'Daging sapi murni', unit: 'kg', defaultHet: '' },
+      { name: 'Daging ayam ras', unit: 'kg', defaultHet: '40000' },
+      { name: 'Telur ayam ras', unit: 'kg', defaultHet: '30000' },
+      { name: 'Cabai merah keriting', unit: 'kg', defaultHet: '55000' },
+      { name: 'Cabai rawit merah', unit: 'kg', defaultHet: '57000' },
+      { name: 'Bawang merah', unit: 'kg', defaultHet: '41500' },
+      { name: 'Bawang putih', unit: 'kg', defaultHet: '40000' }
+    ];
+
+    const JENIS_BBM = [
+      'Pertalite', 'Pertamax', 'Pertamax Turbo', 'Pertamax Green 95',
+      'Biosolar', 'Dexlite', 'Pertamina Dex'
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. STATE & STORAGE
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'nataru_2026_ntt_records_v1';
+    let records = [];
+    let activeLokus = 'terminal';
+    let chartLokusInstance = null;
+    let chartProporsiInstance = null;
+    let indicatorPhotos = {};
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          records = JSON.parse(raw);
+        } else {
+          // Mulai dengan data kosong untuk siap deploy ke GitHub Pages
+          records = [];
+        }
+      } catch (e) {
+        console.error('Gagal memuat data:', e);
+        records = [];
+      }
+    }
+
+    function saveRecordsToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. INISIALISASI UI
+    // -----------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', async () => {
+      loadRecords();
+      populateFilterSelects();
+      buildLokusSelector();
+      document.getElementById('f_tanggal').valueAsDate = new Date();
+      initWawancaraRows();
+      selectLokus('terminal');
+      renderDashboard();
+      renderLaporan();
+      lucide.createIcons();
+      // Ambil data terbaru dari Google Spreadsheet saat halaman di-reload
+      await fetchRecordsFromGSheets();
+    });
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      document.getElementById('toastMsg').textContent = msg;
+      inner.className = `flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-white text-sm font-medium ${isError ? 'bg-rose-600' : 'bg-slate-900'}`;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    }
+
+    function switchTab(tab) {
+      ['dashboard', 'input', 'laporan'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('nav-' + t);
+        if (btn) {
+          if (t === tab) {
+            btn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-blue-900 shadow-sm flex items-center gap-2';
+          } else {
+            btn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-blue-100 hover:bg-white/10 flex items-center gap-2';
+          }
+        }
+      });
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'laporan') renderLaporan();
+      lucide.createIcons();
+    }
+
+    function populateFilterSelects() {
+      const dashSel = document.getElementById('dashFilterLokus');
+      const lapSel = document.getElementById('lapFilterLokus');
+      Object.values(LOKUS_CONFIG).forEach(l => {
+        const opt1 = new Option(`${l.lampiran} - ${l.nama}`, l.id);
+        const opt2 = new Option(`${l.lampiran} - ${l.nama}`, l.id);
+        dashSel.add(opt1);
+        lapSel.add(opt2);
+      });
+    }
+
+    function buildLokusSelector() {
+      const grid = document.getElementById('lokusSelectorGrid');
+      grid.innerHTML = '';
+      Object.values(LOKUS_CONFIG).forEach(l => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `btn-lokus-${l.id}`;
+        btn.onclick = () => selectLokus(l.id);
+        btn.className = 'flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-700 transition-all text-center gap-1';
+        btn.innerHTML = `
+          <i data-lucide="${l.icon}" class="w-4 h-4"></i>
+          <span class="text-[11px] font-semibold leading-tight">${l.nama}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. FORM INPUTAN DINAMIS
+    // -----------------------------------------------------------------------
+    function selectLokus(lokusId, keepEditId = false) {
+      activeLokus = lokusId;
+      const cfg = LOKUS_CONFIG[lokusId];
+      if (!keepEditId) {
+        document.getElementById('editRecordId').value = '';
+        document.getElementById('formEditBadge').classList.add('hidden');
+      }
+
+      // Highlight button
+      Object.keys(LOKUS_CONFIG).forEach(id => {
+        const btn = document.getElementById(`btn-lokus-${id}`);
+        if (id === lokusId) {
+          btn.className = 'flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-blue-700 bg-blue-50 text-blue-900 shadow-sm transition-all text-center gap-1';
+        } else {
+          btn.className = 'flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-600 transition-all text-center gap-1';
+        }
+      });
+
+      document.getElementById('formTitleLokus').textContent = `${cfg.lampiran} - Identitas ${cfg.nama}`;
+      document.getElementById('lbl_namaLokasi').innerHTML = `${cfg.labelLokasi} <span class="text-rose-500">*</span>`;
+      document.getElementById('lbl_extraField').textContent = cfg.labelExtra;
+      document.getElementById('lbl_tabelIndikator').textContent = `Tabel Indikator Pengawasan (${cfg.nama})`;
+
+      document.getElementById('wrap_unsurPosko').classList.toggle('hidden', !cfg.hasPosko);
+      document.getElementById('wrap_tabelPasar').classList.toggle('hidden', !cfg.hasPasarTable);
+      document.getElementById('wrap_tabelSPBU').classList.toggle('hidden', !cfg.hasSPBUTable);
+
+      if (cfg.hasPasarTable) buildPasarTable();
+      if (cfg.hasSPBUTable) buildSPBUTable();
+      buildIndikatorTable(cfg.items);
+      lucide.createIcons();
+    }
+
+    function buildPasarTable(existing = {}) {
+      const tbody = document.getElementById('tbodyPasar');
+      tbody.innerHTML = '';
+      KOMODITAS_PASAR.forEach((k, idx) => {
+        const d = existing[idx] || {};
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="p-2 text-center text-slate-500">${idx + 1}</td>
+          <td class="p-2 font-medium text-slate-800">${k.name}</td>
+          <td class="p-2 text-slate-600">${k.unit}</td>
+          <td class="p-2"><input type="number" id="pasar_het_${idx}" value="${d.het ?? k.defaultHet}" placeholder="Rp" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs"></td>
+          <td class="p-2"><input type="number" id="pasar_harga_${idx}" value="${d.harga ?? ''}" placeholder="Rp" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs"></td>
+          <td class="p-2 text-center">
+            <select id="pasar_sesuai_${idx}" class="border border-slate-300 rounded-lg px-2 py-1 text-xs bg-white">
+              <option value="">-</option>
+              <option value="SESUAI" ${d.sesuai === 'SESUAI' ? 'selected' : ''}>SESUAI</option>
+              <option value="DI ATAS" ${d.sesuai === 'DI ATAS' ? 'selected' : ''}>DI ATAS</option>
+            </select>
+          </td>
+          <td class="p-2 text-center">
+            <select id="pasar_stok_${idx}" class="border border-slate-300 rounded-lg px-2 py-1 text-xs bg-white">
+              <option value="">-</option>
+              <option value="CUKUP" ${d.stok === 'CUKUP' ? 'selected' : ''}>CUKUP</option>
+              <option value="KURANG" ${d.stok === 'KURANG' ? 'selected' : ''}>KURANG</option>
+            </select>
+          </td>
+          <td class="p-2"><input type="text" id="pasar_ket_${idx}" value="${d.ket ?? ''}" placeholder="Sumber/catatan" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs"></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function buildSPBUTable(existing = {}) {
+      const tbody = document.getElementById('tbodySPBU');
+      tbody.innerHTML = '';
+      JENIS_BBM.forEach((bbm, idx) => {
+        const d = existing[idx] || {};
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="p-2 text-center text-slate-500">${idx + 1}</td>
+          <td class="p-2 font-medium text-slate-800">${bbm}</td>
+          <td class="p-2"><input type="number" id="spbu_harga_${idx}" value="${d.harga ?? ''}" placeholder="Rp" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs"></td>
+          <td class="p-2"><input type="number" id="spbu_stok_${idx}" value="${d.stok ?? ''}" placeholder="Liter" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs"></td>
+          <td class="p-2"><input type="text" id="spbu_sumber_${idx}" value="${d.sumber ?? ''}" placeholder="Papan/Petugas" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs"></td>
+          <td class="p-2">
+            <select id="spbu_status_${idx}" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs bg-white">
+              <option value="">-</option>
+              <option value="TERSEDIA" ${d.status === 'TERSEDIA' ? 'selected' : ''}>TERSEDIA</option>
+              <option value="TERBATAS" ${d.status === 'TERBATAS' ? 'selected' : ''}>TERBATAS</option>
+              <option value="KOSONG" ${d.status === 'KOSONG' ? 'selected' : ''}>KOSONG</option>
+            </select>
+          </td>
+          <td class="p-2 text-center">
+            <input type="checkbox" id="spbu_dibatasi_${idx}" ${d.dibatasi ? 'checked' : ''} class="rounded text-blue-600 focus:ring-blue-500">
+          </td>
+          <td class="p-2"><input type="text" id="spbu_ket_${idx}" value="${d.ket ?? ''}" placeholder="Catatan" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs"></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function buildIndikatorTable(items, existing = {}) {
+      const tbody = document.getElementById('tbodyIndikator');
+      tbody.innerHTML = '';
+      indicatorPhotos = {};
+      items.forEach(item => {
+        if (item.section) {
+          const tr = document.createElement('tr');
+          tr.className = 'bg-slate-100';
+          tr.innerHTML = `<td colspan="6" class="p-2.5 font-bold text-slate-700 text-xs tracking-wide">${item.section}</td>`;
+          tbody.appendChild(tr);
+          return;
+        }
+        const val = existing[item.id] || { ketersediaan: '', kondisi: '', ket: '', foto: '' };
+        if (val.foto) indicatorPhotos[item.id] = val.foto;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-blue-50/40 transition-colors';
+        tr.innerHTML = `
+          <td class="p-2.5 text-center font-semibold text-slate-600 align-top">${item.no}</td>
+          <td class="p-2.5 text-slate-800 align-top leading-snug">
+            ${item.text}
+            ${item.hint ? `<div class="text-[11px] text-slate-400 italic mt-0.5">Ket: ${item.hint}</div>` : ''}
+          </td>
+          <td class="p-2.5 align-top">
+            <div class="flex items-center justify-center gap-2">
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-emerald-50 text-[11px] font-medium">
+                <input type="radio" name="ket_${item.id}" value="ADA" ${val.ketersediaan === 'ADA' ? 'checked' : ''} onchange="onKetersediaanChange('${item.id}', 'ADA')" class="text-emerald-600"> ADA
+              </label>
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-rose-50 text-[11px] font-medium">
+                <input type="radio" name="ket_${item.id}" value="TIDAK" ${val.ketersediaan === 'TIDAK' ? 'checked' : ''} onchange="onKetersediaanChange('${item.id}', 'TIDAK')" class="text-rose-600"> TIDAK
+              </label>
+            </div>
+          </td>
+          <td class="p-2.5 align-top">
+            <div id="kondisi_wrap_${item.id}" class="flex items-center justify-center gap-2 ${val.ketersediaan === 'ADA' ? '' : 'opacity-40 pointer-events-none'}">
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50 text-[11px] font-medium">
+                <input type="radio" name="kon_${item.id}" value="BAIK" ${val.kondisi === 'BAIK' ? 'checked' : ''} class="text-blue-600"> BAIK
+              </label>
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-amber-50 text-[11px] font-medium">
+                <input type="radio" name="kon_${item.id}" value="KURANG" ${val.kondisi === 'KURANG' ? 'checked' : ''} class="text-amber-600"> KURANG
+              </label>
+            </div>
+          </td>
+          <td class="p-2.5 align-top">
+            <input type="text" id="note_${item.id}" value="${val.ket || ''}" placeholder="${item.hint || 'Uraian temuan/fakta...'}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </td>
+          <td class="p-2.5 align-top text-center">
+            <div id="photo_preview_wrap_${item.id}" class="flex flex-col items-center gap-1.5">
+              ${val.foto
+                ? `<div class="relative inline-block">
+                     <img src="${val.foto}" alt="Bukti" class="w-16 h-12 object-cover rounded-lg border border-slate-300 shadow-sm">
+                     <button type="button" onclick="removeIndicatorPhoto('${item.id}')" title="Hapus foto" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] leading-none flex items-center justify-center shadow">&times;</button>
+                   </div>`
+                : `<label class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-100 text-blue-800 cursor-pointer text-[11px] font-medium transition-colors">
+                     <i data-lucide="camera" class="w-3.5 h-3.5"></i> Pilih Foto
+                     <input type="file" accept="image/*" class="hidden" onchange="handleIndicatorPhoto('${item.id}', this)">
+                   </label>`
+              }
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    function handleIndicatorPhoto(id, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          // Kompres foto agar ukuran penyimpanan tetap ringan
+          const maxW = 640;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          indicatorPhotos[id] = dataUrl;
+          renderPhotoPreview(id);
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeIndicatorPhoto(id) {
+      delete indicatorPhotos[id];
+      renderPhotoPreview(id);
+    }
+
+    function renderPhotoPreview(id) {
+      const wrap = document.getElementById(`photo_preview_wrap_${id}`);
+      if (!wrap) return;
+      const dataUrl = indicatorPhotos[id];
+      if (dataUrl) {
+        wrap.innerHTML = `
+          <div class="relative inline-block">
+            <img src="${dataUrl}" alt="Bukti" class="w-16 h-12 object-cover rounded-lg border border-slate-300 shadow-sm">
+            <button type="button" onclick="removeIndicatorPhoto('${id}')" title="Hapus foto" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] leading-none flex items-center justify-center shadow">&times;</button>
+          </div>`;
+      } else {
+        wrap.innerHTML = `
+          <label class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-100 text-blue-800 cursor-pointer text-[11px] font-medium transition-colors">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i> Pilih Foto
+            <input type="file" accept="image/*" class="hidden" onchange="handleIndicatorPhoto('${id}', this)">
+          </label>`;
+        lucide.createIcons();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4b. WAWANCARA DINAMIS PER KOLOM
+    // -----------------------------------------------------------------------
+    function initWawancaraRows(existingList = null) {
+      const container = document.getElementById('wawancaraContainer');
+      container.innerHTML = '';
+      if (Array.isArray(existingList) && existingList.length > 0) {
+        existingList.forEach(item => addWawancaraRow(item));
+      } else {
+        // Default minimal 3 baris responden sesuai instrumen
+        addWawancaraRow();
+        addWawancaraRow();
+        addWawancaraRow();
+      }
+    }
+
+    function addWawancaraRow(data = {}) {
+      const container = document.getElementById('wawancaraContainer');
+      const idx = container.children.length + 1;
+      const row = document.createElement('div');
+      row.className = 'wawancara-row grid grid-cols-1 md:grid-cols-12 gap-2 p-3 bg-slate-50 border border-slate-200 rounded-xl items-start';
+      row.innerHTML = `
+        <div class="md:col-span-3">
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Responden ${idx} (Nama/Inisial)</label>
+          <input type="text" class="w-nama w-full text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none" value="${data.nama || ''}" placeholder="Mis. Ibu Maria / Penumpang">
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Aspek yang Ditanyakan</label>
+          <input type="text" class="w-aspek w-full text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none" value="${data.aspek || ''}" placeholder="Fasilitas, Harga Tiket, Pelayanan">
+        </div>
+        <div class="md:col-span-5">
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Saran / Keluhan / Tanggapan</label>
+          <input type="text" class="w-keluhan w-full text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none" value="${data.keluhan || ''}" placeholder="Uraian jawaban responden...">
+        </div>
+        <div class="md:col-span-1 flex md:justify-end md:pt-5">
+          <button type="button" onclick="removeWawancaraRow(this)" title="Hapus baris" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg border border-transparent hover:border-rose-200 transition-colors">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+      container.appendChild(row);
+      lucide.createIcons();
+    }
+
+    function removeWawancaraRow(btn) {
+      const container = document.getElementById('wawancaraContainer');
+      if (container.children.length <= 1) {
+        btn.closest('.wawancara-row').querySelectorAll('input').forEach(i => i.value = '');
+        return;
+      }
+      btn.closest('.wawancara-row').remove();
+    }
+
+    function collectWawancara() {
+      const list = [];
+      document.querySelectorAll('#wawancaraContainer .wawancara-row').forEach(row => {
+        const nama = row.querySelector('.w-nama').value.trim();
+        const aspek = row.querySelector('.w-aspek').value.trim();
+        const keluhan = row.querySelector('.w-keluhan').value.trim();
+        if (nama || aspek || keluhan) {
+          list.push({ nama, aspek, keluhan });
+        }
+      });
+      return list;
+    }
+
+    function formatWawancaraText(wData) {
+      if (Array.isArray(wData)) {
+        if (wData.length === 0) return '-';
+        return wData.map((w, i) => `${i + 1}. ${w.nama || 'Anonim'} [${w.aspek || '-'}]: ${w.keluhan || '-'}`).join(' | ');
+      }
+      return wData || '-';
+    }
+
+    // -----------------------------------------------------------------------
+    // 4c. INTEGRASI GOOGLE SHEETS (GOOGLE APPS SCRIPT)
+    // -----------------------------------------------------------------------
+    // Tempelkan Web App URL hasil deploy Google Apps Script di bawah ini
+    const GSHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx_LwciyXURSNvcU7rU3DyYDsr0zMo2luJ4mnBrFAqqvfVDVkgyMrlos557nLmXeBHdgA/exec';
+
+    async function fetchRecordsFromGSheets() {
+      if (!GSHEETS_WEBAPP_URL) return;
+      try {
+        const res = await fetch(GSHEETS_WEBAPP_URL, { method: 'GET' });
+        if (!res.ok) throw new Error('Gagal mengambil data dari Spreadsheet');
+        const json = await res.json();
+        if (json && json.status === 'success' && Array.isArray(json.data)) {
+          records = json.data;
+          saveRecordsToStorage();
+          renderDashboard();
+          renderLaporan();
+          showToast(`Berhasil memuat ${records.length} data dari Database`);
+        }
+      } catch (err) {
+        console.warn('Tidak dapat mengambil data dari Database, menggunakan data lokal:', err);
+      }
+    }
+
+    async function syncRecordToGSheets(record) {
+      if (!GSHEETS_WEBAPP_URL) return;
+      try {
+        const payload = {
+          ...record,
+          stats: computeStats(record),
+          wawancaraText: formatWawancaraText(record.wawancaraList || record.wawancara)
+        };
+        await fetch(GSHEETS_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error('Gagal sinkron ke Database:', err);
+      }
+    }
+
+    async function deleteRecordFromGSheets(id) {
+      if (!GSHEETS_WEBAPP_URL) return;
+      try {
+        await fetch(GSHEETS_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete', id: id })
+        });
+      } catch (err) {
+        console.error('Gagal menghapus data di Database:', err);
+      }
+    }
+
+    function saveForm(e) {
+      e.preventDefault();
+      const cfg = LOKUS_CONFIG[activeLokus];
+      const editId = document.getElementById('editRecordId').value;
+
+      const unsurPosko = [];
+      document.querySelectorAll('input[name="unsurPosko"]:checked').forEach(cb => unsurPosko.push(cb.value));
+
+      const indicators = {};
+      cfg.items.forEach(item => {
+        if (item.section) return;
+        const kEl = document.querySelector(`input[name="ket_${item.id}"]:checked`);
+        const cEl = document.querySelector(`input[name="kon_${item.id}"]:checked`);
+        const nEl = document.getElementById(`note_${item.id}`);
+        const fotoVal = indicatorPhotos[item.id] || '';
+        if (kEl || (nEl && nEl.value.trim() !== '') || fotoVal) {
+          indicators[item.id] = {
+            ketersediaan: kEl ? kEl.value : '',
+            kondisi: (kEl && kEl.value === 'ADA' && cEl) ? cEl.value : '',
+            ket: nEl ? nEl.value.trim() : '',
+            foto: fotoVal
+          };
+        }
+      });
+
+      const pasarData = {};
+      if (cfg.hasPasarTable) {
+        KOMODITAS_PASAR.forEach((_, idx) => {
+          pasarData[idx] = {
+            het: document.getElementById(`pasar_het_${idx}`).value,
+            harga: document.getElementById(`pasar_harga_${idx}`).value,
+            sesuai: document.getElementById(`pasar_sesuai_${idx}`).value,
+            stok: document.getElementById(`pasar_stok_${idx}`).value,
+            ket: document.getElementById(`pasar_ket_${idx}`).value
+          };
+        });
+      }
+
+      const spbuData = {};
+      if (cfg.hasSPBUTable) {
+        JENIS_BBM.forEach((_, idx) => {
+          spbuData[idx] = {
+            harga: document.getElementById(`spbu_harga_${idx}`).value,
+            stok: document.getElementById(`spbu_stok_${idx}`).value,
+            sumber: document.getElementById(`spbu_sumber_${idx}`).value,
+            status: document.getElementById(`spbu_status_${idx}`).value,
+            dibatasi: document.getElementById(`spbu_dibatasi_${idx}`).checked,
+            ket: document.getElementById(`spbu_ket_${idx}`).value
+          };
+        });
+      }
+
+      const wawancaraList = collectWawancara();
+      const record = {
+        id: editId || 'nataru-' + Date.now(),
+        lokus: activeLokus,
+        tanggal: document.getElementById('f_tanggal').value,
+        namaLokasi: document.getElementById('f_namaLokasi').value.trim(),
+        kabkota: document.getElementById('f_kabkota').value,
+        provinsi: 'Nusa Tenggara Timur',
+        waktuMulai: document.getElementById('f_waktuMulai').value,
+        waktuSelesai: document.getElementById('f_waktuSelesai').value,
+        extraField: document.getElementById('f_extraField').value.trim(),
+        unsurPosko,
+        unsurLainnya: document.getElementById('f_unsurLainnya').value.trim(),
+        indicators,
+        pasarData: cfg.hasPasarTable ? pasarData : null,
+        spbuData: cfg.hasSPBUTable ? spbuData : null,
+        temuanKhusus: document.getElementById('f_temuanKhusus').value.trim(),
+        wawancaraList,
+        wawancara: formatWawancaraText(wawancaraList)
+      };
+
+      if (editId) {
+        const idx = records.findIndex(r => r.id === editId);
+        if (idx !== -1) records[idx] = record;
+        showToast('Data pengawasan berhasil diperbarui & form dibersihkan!');
+      } else {
+        records.unshift(record);
+        showToast('Data pengawasan berhasil disimpan & form dibersihkan!');
+      }
+
+      saveRecordsToStorage();
+      syncRecordToGSheets(record);
+      resetForm();
+      switchTab('laporan');
+    }
+
+    function resetForm() {
+      document.getElementById('monitoringForm').reset();
+      document.getElementById('editRecordId').value = '';
+      document.getElementById('formEditBadge').classList.add('hidden');
+      document.getElementById('f_tanggal').valueAsDate = new Date();
+      document.getElementById('f_waktuMulai').value = '08:00';
+      document.getElementById('f_waktuSelesai').value = '12:00';
+      indicatorPhotos = {};
+      initWawancaraRows();
+      selectLokus(activeLokus);
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. DASHBOARD & STATISTIK
+    // -----------------------------------------------------------------------
+    function computeStats(rec) {
+      let ada = 0, tidak = 0, baik = 0, kurang = 0;
+      Object.values(rec.indicators || {}).forEach(ind => {
+        if (ind.ketersediaan === 'ADA') {
+          ada++;
+          if (ind.kondisi === 'BAIK') baik++;
+          if (ind.kondisi === 'KURANG') kurang++;
+        } else if (ind.ketersediaan === 'TIDAK') {
+          tidak++;
+        }
+      });
+      return { ada, tidak, baik, kurang, total: ada + tidak };
+    }
+
+    function renderDashboard() {
+      const filter = document.getElementById('dashFilterLokus').value;
+      const filtered = filter === 'ALL' ? records : records.filter(r => r.lokus === filter);
+
+      let sumAda = 0, sumTidak = 0, sumBaik = 0, sumKurang = 0;
+      filtered.forEach(r => {
+        const s = computeStats(r);
+        sumAda += s.ada; sumTidak += s.tidak; sumBaik += s.baik; sumKurang += s.kurang;
+      });
+      const totalInd = sumAda + sumTidak;
+
+      document.getElementById('kpiTotalLokasi').textContent = filtered.length;
+      document.getElementById('kpiPersenAda').textContent = totalInd ? Math.round((sumAda / totalInd) * 100) + '%' : '0%';
+      document.getElementById('kpiSubAda').textContent = `${sumAda} dari ${totalInd} indikator ADA`;
+      document.getElementById('kpiPersenBaik').textContent = sumAda ? Math.round((sumBaik / sumAda) * 100) + '%' : '0%';
+      document.getElementById('kpiSubBaik').textContent = `${sumBaik} Baik / ${sumKurang} Kurang`;
+      document.getElementById('kpiTotalTemuan').textContent = sumTidak + sumKurang;
+
+      // Render Kartu 9 Lokus
+      const grid = document.getElementById('lokusCardsGrid');
+      grid.innerHTML = '';
+      const labels = [], dataBaik = [], dataKurang = [], dataTidak = [];
+
+      Object.values(LOKUS_CONFIG).forEach(l => {
+        const lRecs = records.filter(r => r.lokus === l.id);
+        let lAda = 0, lTidak = 0, lBaik = 0, lKurang = 0;
+        lRecs.forEach(r => {
+          const s = computeStats(r);
+          lAda += s.ada; lTidak += s.tidak; lBaik += s.baik; lKurang += s.kurang;
+        });
+        labels.push(l.nama);
+        dataBaik.push(lBaik);
+        dataKurang.push(lKurang);
+        dataTidak.push(lTidak);
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-blue-300 transition-colors cursor-pointer';
+        card.onclick = () => {
+          document.getElementById('lapFilterLokus').value = l.id;
+          switchTab('laporan');
+        };
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white" style="background:${l.color}">
+                <i data-lucide="${l.icon}" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">${l.nama}</h4>
+                <p class="text-[11px] text-slate-500">${l.lampiran}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-bold">${lRecs.length} Lokasi</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-[11px] pt-2 border-t border-slate-100">
+            <div class="bg-emerald-50 text-emerald-700 rounded-lg py-1 font-semibold">Baik: ${lBaik}</div>
+            <div class="bg-amber-50 text-amber-700 rounded-lg py-1 font-semibold">Kurang: ${lKurang}</div>
+            <div class="bg-rose-50 text-rose-700 rounded-lg py-1 font-semibold">Tidak: ${lTidak}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Charts
+      const ctx1 = document.getElementById('chartLokus').getContext('2d');
+      if (chartLokusInstance) chartLokusInstance.destroy();
+      chartLokusInstance = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Baik', data: dataBaik, backgroundColor: '#10b981', borderRadius: 4 },
+            { label: 'Kurang', data: dataKurang, backgroundColor: '#f59e0b', borderRadius: 4 },
+            { label: 'Tidak Ada', data: dataTidak, backgroundColor: '#ef4444', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+            y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 } }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('chartProporsi').getContext('2d');
+      if (chartProporsiInstance) chartProporsiInstance.destroy();
+      chartProporsiInstance = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['Ada & Baik', 'Ada & Kurang', 'Tidak Ada'],
+          datasets: [{
+            data: (sumBaik + sumKurang + sumTidak) > 0 ? [sumBaik, sumKurang, sumTidak] : [1, 0, 0],
+            backgroundColor: (sumBaik + sumKurang + sumTidak) > 0 ? ['#10b981', '#f59e0b', '#ef4444'] : ['#e2e8f0'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. LAPORAN & REKAPITULASI
+    // -----------------------------------------------------------------------
+    function renderLaporan() {
+      const filter = document.getElementById('lapFilterLokus').value;
+      const filtered = filter === 'ALL' ? records : records.filter(r => r.lokus === filter);
+      const tbody = document.getElementById('tbodyLaporan');
+      const empty = document.getElementById('laporanEmpty');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      filtered.forEach((r, idx) => {
+        const cfg = LOKUS_CONFIG[r.lokus];
+        const s = computeStats(r);
+        const fotoCount = Object.values(r.indicators || {}).filter(ind => ind && ind.foto).length;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition-colors';
+        tr.innerHTML = `
+          <td class="p-3 text-center text-slate-500">${idx + 1}</td>
+          <td class="p-3 whitespace-nowrap text-slate-700">${r.tanggal}</td>
+          <td class="p-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-white" style="background:${cfg.color}">${cfg.nama}</span></td>
+          <td class="p-3 font-semibold text-slate-900">${r.namaLokasi}</td>
+          <td class="p-3 text-slate-600">${r.kabkota}</td>
+          <td class="p-3 text-center"><span class="text-emerald-700 font-semibold">${s.ada}</span> / <span class="text-rose-600 font-semibold">${s.tidak}</span></td>
+          <td class="p-3 text-center"><span class="text-blue-700 font-semibold">${s.baik}</span> / <span class="text-amber-600 font-semibold">${s.kurang}</span></td>
+          <td class="p-3 text-center">${fotoCount > 0 ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-semibold"><i data-lucide="image" class="w-3 h-3"></i>${fotoCount}</span>` : '<span class="text-slate-400 text-xs">-</span>'}</td>
+          <td class="p-3 text-center whitespace-nowrap no-print">
+            <button onclick="viewDetail('${r.id}')" class="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100" title="Lihat Detail"><i data-lucide="eye" class="w-4 h-4"></i></button>
+            <button onclick="editRecord('${r.id}')" class="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100" title="Edit"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+            <button onclick="deleteRecord('${r.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    function viewDetail(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      const cfg = LOKUS_CONFIG[r.lokus];
+      document.getElementById('modalTitle').textContent = `${cfg.lampiran} - ${r.namaLokasi}`;
+      document.getElementById('modalSubtitle').textContent = `${r.kabkota}, ${r.provinsi} | ${r.tanggal} (${r.waktuMulai} - ${r.waktuSelesai} WITA)`;
+
+      let html = '';
+      if (r.unsurPosko && r.unsurPosko.length) {
+        html += `<div class="p-3 bg-blue-50 border border-blue-100 rounded-xl"><span class="font-semibold text-blue-900">Unsur Posko Terpadu:</span> ${r.unsurPosko.join(', ')}${r.unsurLainnya ? ', ' + r.unsurLainnya : ''}</div>`;
+      }
+
+      if (cfg.hasPasarTable && r.pasarData) {
+        html += `<div><h4 class="font-bold text-slate-800 mb-2">Tabel Harga Bahan Pokok</h4><table class="w-full text-xs border border-slate-200"><thead class="bg-slate-100"><tr><th class="p-1.5 border">Komoditas</th><th class="p-1.5 border">HET</th><th class="p-1.5 border">Harga Pasar</th><th class="p-1.5 border">Kesesuaian</th><th class="p-1.5 border">Stok</th></tr></thead><tbody>`;
+        KOMODITAS_PASAR.forEach((k, i) => {
+          const d = r.pasarData[i] || {};
+          html += `<tr><td class="p-1.5 border">${k.name}</td><td class="p-1.5 border">${d.het || '-'}</td><td class="p-1.5 border">${d.harga || '-'}</td><td class="p-1.5 border">${d.sesuai || '-'}</td><td class="p-1.5 border">${d.stok || '-'}</td></tr>`;
+        });
+        html += `</tbody></table></div>`;
+      }
+
+      if (cfg.hasSPBUTable && r.spbuData) {
+        html += `<div><h4 class="font-bold text-slate-800 mb-2">Tabel Ketersediaan BBM</h4><table class="w-full text-xs border border-slate-200"><thead class="bg-slate-100"><tr><th class="p-1.5 border">Jenis BBM</th><th class="p-1.5 border">Harga</th><th class="p-1.5 border">Stok (L)</th><th class="p-1.5 border">Status</th><th class="p-1.5 border">Dibatasi</th></tr></thead><tbody>`;
+        JENIS_BBM.forEach((b, i) => {
+          const d = r.spbuData[i] || {};
+          html += `<tr><td class="p-1.5 border">${b}</td><td class="p-1.5 border">${d.harga || '-'}</td><td class="p-1.5 border">${d.stok || '-'}</td><td class="p-1.5 border">${d.status || '-'}</td><td class="p-1.5 border">${d.dibatasi ? 'Ya' : 'Tidak'}</td></tr>`;
+        });
+        html += `</tbody></table></div>`;
+      }
+
+      html += `<div><h4 class="font-bold text-slate-800 mb-2">Hasil Penilaian Indikator</h4><table class="w-full text-xs border border-slate-200"><thead class="bg-slate-100"><tr><th class="p-1.5 border w-10">No</th><th class="p-1.5 border text-left">Indikator</th><th class="p-1.5 border w-24">Ketersediaan</th><th class="p-1.5 border w-20">Kondisi</th><th class="p-1.5 border text-left">Keterangan</th><th class="p-1.5 border w-24 text-center">Foto</th></tr></thead><tbody>`;
+      cfg.items.forEach(item => {
+        if (item.section) {
+          html += `<tr class="bg-slate-50 font-bold"><td colspan="6" class="p-1.5 border">${item.section}</td></tr>`;
+          return;
+        }
+        const v = (r.indicators && r.indicators[item.id]) || {};
+        html += `<tr><td class="p-1.5 border text-center">${item.no}</td><td class="p-1.5 border">${item.text}</td><td class="p-1.5 border text-center">${v.ketersediaan || '-'}</td><td class="p-1.5 border text-center">${v.kondisi || '-'}</td><td class="p-1.5 border">${v.ket || ''}</td><td class="p-1.5 border text-center">${v.foto ? `<img src="${v.foto}" alt="Bukti" class="w-16 h-12 object-cover rounded mx-auto border border-slate-200">` : '-'}</td></tr>`;
+      });
+      html += `</tbody></table></div>`;
+
+      html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl"><p class="text-xs font-bold text-slate-600 mb-1">Temuan Khusus</p><p class="text-xs text-slate-800">${r.temuanKhusus || '-'}</p></div>
+        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl"><p class="text-xs font-bold text-slate-600 mb-1">Wawancara Pengguna</p><p class="text-xs text-slate-800">${r.wawancara || '-'}</p></div>
+      </div>`;
+
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalDetail').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modalDetail').classList.add('hidden');
+      document.body.classList.remove('printing-modal');
+    }
+
+    function printModal() {
+      document.body.classList.add('printing-modal');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-modal'), 500);
+    }
+
+    function editRecord(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      switchTab('input');
+      selectLokus(r.lokus, true);
+      document.getElementById('editRecordId').value = r.id;
+      document.getElementById('formEditBadge').classList.remove('hidden');
+      document.getElementById('f_tanggal').value = r.tanggal;
+      document.getElementById('f_namaLokasi').value = r.namaLokasi;
+      document.getElementById('f_kabkota').value = r.kabkota;
+      document.getElementById('f_waktuMulai').value = r.waktuMulai;
+      document.getElementById('f_waktuSelesai').value = r.waktuSelesai;
+      document.getElementById('f_extraField').value = r.extraField || '';
+      document.getElementById('f_unsurLainnya').value = r.unsurLainnya || '';
+      document.getElementById('f_temuanKhusus').value = r.temuanKhusus || '';
+      if (Array.isArray(r.wawancaraList) && r.wawancaraList.length > 0) {
+        initWawancaraRows(r.wawancaraList);
+      } else if (r.wawancara) {
+        initWawancaraRows([{ nama: 'Ringkasan', aspek: '-', keluhan: r.wawancara }]);
+      } else {
+        initWawancaraRows();
+      }
+
+      document.querySelectorAll('input[name="unsurPosko"]').forEach(cb => {
+        cb.checked = (r.unsurPosko || []).includes(cb.value);
+      });
+
+      const cfg = LOKUS_CONFIG[r.lokus];
+      buildIndikatorTable(cfg.items, r.indicators || {});
+      if (cfg.hasPasarTable && r.pasarData) buildPasarTable(r.pasarData);
+      if (cfg.hasSPBUTable && r.spbuData) buildSPBUTable(r.spbuData);
+      showToast('Data dimuat ke form untuk diedit.');
+    }
+
+    function deleteRecord(id) {
+      records = records.filter(r => r.id !== id);
+      saveRecordsToStorage();
+      deleteRecordFromGSheets(id);
+      renderLaporan();
+      renderDashboard();
+      showToast('Data berhasil dihapus & disinkronkan.');
+    }
+
+    function exportAllCSV() {
+      if (records.length === 0) {
+        showToast('Tidak ada data untuk diekspor.', true);
+        return;
+      }
+      const headers = ['ID', 'Lokus', 'Tanggal', 'Nama Lokasi', 'Kota/Kabupaten', 'Waktu Mulai', 'Waktu Selesai', 'Ada', 'Tidak Ada', 'Baik', 'Kurang', 'Temuan Khusus', 'Wawancara'];
+      const rows = records.map(r => {
+        const s = computeStats(r);
+        return [
+          r.id,
+          LOKUS_CONFIG[r.lokus].nama,
+          r.tanggal,
+          `"${(r.namaLokasi || '').replace(/"/g, '""')}"`,
+          r.kabkota,
+          r.waktuMulai,
+          r.waktuSelesai,
+          s.ada, s.tidak, s.baik, s.kurang,
+          `"${(r.temuanKhusus || '').replace(/"/g, '""')}"`,
+          `"${(r.wawancara || '').replace(/"/g, '""')}"`
+        ].join(',');
+      });
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Rekap_Pengawasan_Nataru_2026_NTT.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh!');
+    }
+  </script>
+</body>
+</html>
