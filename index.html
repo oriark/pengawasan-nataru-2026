@@ -400,6 +400,15 @@
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Wawancara
                 </button>
               </div>
+              <div class="mb-3 p-3 bg-blue-50 border border-blue-200 rounded-xl text-[11px] text-blue-900">
+                <span class="font-bold">Kisi-kisi aspek yang perlu ditanyakan:</span>
+                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                  <span class="px-2 py-0.5 bg-white border border-blue-200 rounded-full font-semibold">1. Fasilitas</span>
+                  <span class="px-2 py-0.5 bg-white border border-blue-200 rounded-full font-semibold">2. Harga</span>
+                  <span class="px-2 py-0.5 bg-white border border-blue-200 rounded-full font-semibold">3. Tiket</span>
+                  <span class="px-2 py-0.5 bg-white border border-blue-200 rounded-full font-semibold">4. Pelayanan</span>
+                </div>
+              </div>
               <div id="wawancaraContainer" class="space-y-2.5">
                 <!-- Baris wawancara dinamis diisi oleh JS -->
               </div>
@@ -1669,7 +1678,6 @@
           <td class="p-3 text-center whitespace-nowrap no-print">
             <button onclick="viewDetail('${r.id}')" class="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100" title="Lihat Detail"><i data-lucide="eye" class="w-4 h-4"></i></button>
             <button onclick="editRecord('${r.id}')" class="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100" title="Edit"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
-            <button onclick="deleteRecord('${r.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </td>
         `;
         tbody.appendChild(tr);
