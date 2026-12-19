@@ -122,13 +122,13 @@
           <div>
             <h2 class="text-lg font-bold text-slate-900">Ringkasan Pengawasan Nataru 2026/2027 - NTT</h2>
             <p class="text-sm text-slate-500 mt-0.5">
-              Mencakup <strong>9 Lokus Pengawasan</strong> (Terminal, Pelabuhan, Bandara, Jalan Raya, Pusat Keramaian, Gereja, Pasar, SPBU, dan Faskes).
-              <span class="inline-block ml-1 px-2 py-0.5 text-[11px] font-medium bg-amber-100 text-amber-800 rounded-full">Lampiran 2 Stasiun ditiadakan (NTT)</span>
+              Mencakup <strong>8 Lokus Pengawasan</strong> (Terminal, Pelabuhan, Bandara, Pusat Keramaian, Gereja, Pasar, SPBU, dan Faskes).
+              <span class="inline-block ml-1 px-2 py-0.5 text-[11px] font-medium bg-amber-100 text-amber-800 rounded-full">Lampiran 2 Stasiun dan Lampiran 5 Jalan Raya ditiadakan (NTT)</span>
             </p>
           </div>
           <div class="flex items-center gap-2 flex-shrink-0">
             <select id="dashFilterLokus" onchange="renderDashboard()" class="text-sm border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="ALL">Semua Lokus (9)</option>
+              <option value="ALL">Semua Lokus (8)</option>
             </select>
             <button onclick="switchTab('input')" class="px-4 py-2 bg-blue-800 hover:bg-blue-900 text-white text-sm font-medium rounded-xl flex items-center gap-1.5 shadow-sm transition-colors">
               <i data-lucide="plus" class="w-4 h-4"></i> Input Baru
@@ -219,7 +219,7 @@
             <span id="formEditBadge" class="hidden px-3 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full">Mode Edit Data</span>
           </div>
 
-          <div id="lokusSelectorGrid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+          <div id="lokusSelectorGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
             <!-- Tombol lokus diisi JS -->
           </div>
         </div>
@@ -430,7 +430,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="lapFilterLokus" onchange="renderLaporan()" class="text-sm border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="ALL">Semua Lokus (9)</option>
+                <option value="ALL">Semua Lokus (8)</option>
               </select>
               <button onclick="exportAllCSV()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-xl flex items-center gap-1.5 shadow-sm transition-colors">
                 <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Ekspor CSV
@@ -755,44 +755,6 @@
           { id: '22', no: '22', text: 'Apakah tersedia prosedur penanganan keadaan darurat?' },
           { id: '23', no: '23', text: 'Apakah tersedia PKP-PK (Pertolongan Kecelakaan Penerbangan & Damkar) siaga?' },
           { id: '24', no: '24', text: 'Apakah posko keamanan/petugas keamanan beroperasi 24 jam selama Nataru?' }
-        ]
-      },
-      jalan: {
-        id: 'jalan',
-        lampiran: 'Lampiran 5',
-        nama: 'Jalan Raya',
-        icon: 'route',
-        color: '#475569',
-        hasPosko: true,
-        labelLokasi: 'Nama Ruas Jalan / Rest Area',
-        labelExtra: 'Titik / KM Pemantauan',
-        items: [
-          { section: 'A. PELAYANAN REST AREA' },
-          { id: '1', no: '1', text: 'Apakah rest area tersedia dengan kapasitas parkir yang memadai?' },
-          { id: '2', no: '2', text: 'Apakah terdapat mekanisme jika terjadi penumpukan parkir?' },
-          { id: '3', no: '3', text: 'Apakah rest area tersedia dengan toilet yang memadai?' },
-          { id: '4', no: '4', text: 'Apakah rest area tersedia dengan tempat ibadah yang memadai?' },
-          { id: '5', no: '5', text: 'Apakah SPBU dan/atau SPKLU tersedia dan berfungsi?', hint: 'Jumlah SPBU/SPKLU' },
-          { id: '6', no: '6', text: 'Apakah informasi lalu lintas (VMS, rambu, radio/aplikasi, call center 24 jam) jelas dan real-time?' },
-          { id: '7', no: '7', text: 'Apakah diskon tarif tol/insentif Nataru dilaksanakan sesuai ketentuan?' },
-          { section: 'B. POSKO TERPADU (PERHUBUNGAN, KESEHATAN, DAN PENGAMANAN)' },
-          { id: '8', no: '8', text: 'Apakah posko Terpadu Dishub-Kesehatan-Pengamanan tersedia dan mudah ditemukan?', hint: 'Jam operasional; unsur hadir' },
-          { id: '9a', no: '9.a', text: 'Layanan kesehatan posko: Petugas kesehatan/tenaga medis', hint: 'Jumlah petugas & instansi' },
-          { id: '9b', no: '9.b', text: 'Layanan kesehatan posko: Obat-obatan' },
-          { id: '9c', no: '9.c', text: 'Layanan kesehatan posko: Ambulans' },
-          { id: '9d', no: '9.d', text: 'Layanan kesehatan posko: Mekanisme rujukan' },
-          { id: '10', no: '10', text: 'Apakah posko kesehatan/tenaga medis beroperasi 24 jam selama Nataru?' },
-          { id: '11', no: '11', text: 'Apakah fasilitas kesehatan bagi pemudik tidak dipungut biaya?' },
-          { id: '12', no: '12', text: 'Apakah tersedia petugas pengamanan di posko terpadu?', hint: 'Jumlah & unsur pengamanan' },
-          { id: '13', no: '13', text: 'Apakah tersedia prosedur penanganan keadaan darurat?' },
-          { id: '14', no: '14', text: 'Apakah posko keamanan/petugas keamanan beroperasi 24 jam selama Nataru?' },
-          { section: 'C. KEAMANAN, KETERTIBAN, DAN KESELAMATAN DI JALAN RAYA/TOL' },
-          { id: '15', no: '15', text: 'Apakah terdapat informasi rekayasa lalu lintas (contraflow, one way, buka-tutup)?', hint: 'Panjang antrean (km)' },
-          { id: '16', no: '16', text: 'Apakah tersedia petugas pengatur di titik padat/rawan?', hint: 'Unsur petugas (Polri/Dishub)' },
-          { id: '17', no: '17', text: 'Apakah pembatasan angkutan barang dan penindakan ODOL selama Nataru dipatuhi?', hint: 'Jumlah pelanggaran' },
-          { id: '18', no: '18', text: 'Apakah kondisi jalan baik, rambu, marka, dan penerangan memadai?', hint: 'Jumlah titik rusak/pekerjaan' },
-          { id: '19', no: '19', text: 'Apakah kesiapsiagaan bencana tersedia (peta titik rawan BMKG, jalur evakuasi alternatif)?' },
-          { id: '20', no: '20', text: 'Bagaimana ketersediaan Derek dan Ambulans?' }
         ]
       },
       keramaian: {
