@@ -1018,6 +1018,8 @@ function doPost(e) {
     let chartLokusInstance = null;
     let chartProporsiInstance = null;
     let indicatorPhotos = {};
+    // Melacak ID data yang baru disimpan dan sedang proses kirim ke Spreadsheet
+    const pendingSyncIds = new Set();
     function loadRecords() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1449,6 +1451,7 @@ function doPost(e) {
           const mergedIds = new Set();
           const mergedRecords = json.data.map(remoteRec => {
             mergedIds.add(remoteRec.id);
+            pendingSyncIds.delete(remoteRec.id);
             const localRec = localMap[remoteRec.id];
             if (localRec && localRec.indicators && remoteRec.indicators) {
               Object.keys(localRec.indicators).forEach(k => {
@@ -1461,9 +1464,10 @@ function doPost(e) {
             return remoteRec;
           });
 
-          // Pertahankan data lokal yang belum ada di Spreadsheet agar tidak langsung hilang
+          // Hanya pertahankan data lokal yang BARU saja disimpan (masih pendingSyncIds).
+          // Jika data sudah dihapus dari Google Spreadsheet, otomatis ikut terhapus di Laporan & Rekap.
           records.forEach(localRec => {
-            if (!mergedIds.has(localRec.id)) {
+            if (!mergedIds.has(localRec.id) && pendingSyncIds.has(localRec.id)) {
               mergedRecords.unshift(localRec);
             }
           });
@@ -1481,6 +1485,7 @@ function doPost(e) {
 
     async function syncRecordToGSheets(record) {
       if (!GSHEETS_WEBAPP_URL) return;
+      pendingSyncIds.add(record.id);
       try {
         const payload = {
           ...record,
