@@ -1185,10 +1185,10 @@
           <td class="p-2.5 align-top">
             <div id="kondisi_wrap_${item.id}" class="flex items-center justify-center gap-2 ${val.ketersediaan === 'ADA' ? '' : 'opacity-40 pointer-events-none'}">
               <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50 text-[11px] font-medium">
-                <input type="radio" name="kon_${item.id}" value="BAIK" ${val.kondisi === 'BAIK' ? 'checked' : ''} class="text-blue-600"> BAIK
+                <input type="radio" name="kon_${item.id}" value="BAIK" ${val.kondisi === 'BAIK' ? 'checked' : ''} onchange="onKondisiChange('${item.id}')" class="text-blue-600"> BAIK
               </label>
               <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-amber-50 text-[11px] font-medium">
-                <input type="radio" name="kon_${item.id}" value="KURANG" ${val.kondisi === 'KURANG' ? 'checked' : ''} class="text-amber-600"> KURANG
+                <input type="radio" name="kon_${item.id}" value="KURANG" ${val.kondisi === 'KURANG' ? 'checked' : ''} onchange="onKondisiChange('${item.id}')" class="text-amber-600"> KURANG
               </label>
             </div>
           </td>
@@ -1257,9 +1257,16 @@
       if (value === 'ADA') {
         wrap.classList.remove('opacity-40', 'pointer-events-none');
       } else {
-        wrap.classList.add('opacity-40', 'pointer-events-none');
+        wrap.classList.add('opacity-40', 'pointer-events-none', 'ring-0');
+        wrap.classList.remove('ring-2', 'ring-rose-500', 'rounded-lg', 'bg-rose-50/70', 'p-1');
         document.querySelectorAll(`input[name="kon_${id}"]`).forEach(r => r.checked = false);
       }
+    }
+
+    function onKondisiChange(id) {
+      const wrap = document.getElementById(`kondisi_wrap_${id}`);
+      if (!wrap) return;
+      wrap.classList.remove('ring-2', 'ring-rose-500', 'rounded-lg', 'bg-rose-50/70', 'p-1');
     }
 
     function renderPhotoPreview(id) {
@@ -1444,6 +1451,32 @@
       e.preventDefault();
       const cfg = LOKUS_CONFIG[activeLokus];
       const editId = document.getElementById('editRecordId').value;
+
+      // Validasi: jika Ketersediaan = ADA, wajib pilih Kondisi (BAIK / KURANG)
+      const missingKondisi = [];
+      let firstMissingEl = null;
+      cfg.items.forEach(item => {
+        if (item.section) return;
+        const kEl = document.querySelector(`input[name="ket_${item.id}"]:checked`);
+        const cEl = document.querySelector(`input[name="kon_${item.id}"]:checked`);
+        const wrap = document.getElementById(`kondisi_wrap_${item.id}`);
+        if (wrap) {
+          wrap.classList.remove('ring-2', 'ring-rose-500', 'rounded-lg', 'bg-rose-50/70', 'p-1');
+        }
+        if (kEl && kEl.value === 'ADA' && !cEl) {
+          missingKondisi.push(item.no);
+          if (wrap) {
+            wrap.classList.add('ring-2', 'ring-rose-500', 'rounded-lg', 'bg-rose-50/70', 'p-1');
+            if (!firstMissingEl) firstMissingEl = wrap;
+          }
+        }
+      });
+
+      if (missingKondisi.length > 0) {
+        if (firstMissingEl) firstMissingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`Wajib isi Kondisi (BAIK/KURANG) untuk nomor: ${missingKondisi.join(', ')}`, true);
+        return;
+      }
 
       const unsurPosko = [];
       document.querySelectorAll('input[name="unsurPosko"]:checked').forEach(cb => unsurPosko.push(cb.value));
