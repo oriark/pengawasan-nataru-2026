@@ -546,7 +546,44 @@
           </ol>
           <div class="relative">
             <button type="button" onclick="copyAppsScriptCode()" class="absolute top-2 right-2 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-white text-[11px] rounded-md font-medium">Salin Kode</button>
-            <pre id="appsScriptCode" class="bg-slate-900 text-emerald-300 p-4 rounded-xl overflow-x-auto text-[11px] leading-relaxed">function doPost(e) {
+            <pre id="appsScriptCode" class="bg-slate-900 text-emerald-300 p-4 rounded-xl overflow-x-auto text-[11px] leading-relaxed">function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var data = [];
+
+  // Mulai dari baris ke-2 (lewatkan header)
+  for (var i = 1; i &lt; rows.length; i++) {
+    var row = rows[i];
+    if (!row[0]) continue;
+    var rawJson = row[15]; // Kolom P menyimpan JSON lengkap
+    if (rawJson) {
+      try {
+        data.push(JSON.parse(rawJson));
+        continue;
+      } catch (err) {}
+    }
+    // Fallback jika baris lama tidak punya JSON
+    data.push({
+      id: String(row[0]),
+      lokus: row[2] || 'terminal',
+      tanggal: row[3] || '',
+      namaLokasi: row[4] || '',
+      kabkota: row[5] || '',
+      waktuMulai: row[6] || '',
+      waktuSelesai: row[7] || '',
+      unsurPosko: row[8] ? String(row[8]).split(', ') : [],
+      temuanKhusus: row[13] || '',
+      wawancara: row[14] || '',
+      indicators: {}
+    });
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "success", data: data }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   var data = JSON.parse(e.postData.contents);
 
@@ -556,11 +593,24 @@
       "ID", "Timestamp", "Lokus", "Tanggal", "Nama Lokasi",
       "Kota/Kabupaten", "Waktu Mulai", "Waktu Selesai",
       "Unsur Posko", "Ada", "Tidak Ada", "Baik", "Kurang",
-      "Temuan Khusus", "Wawancara Pengguna"
+      "Temuan Khusus", "Wawancara Pengguna", "JSON_DATA"
     ]);
   }
 
-  sheet.appendRow([
+  // Hapus data jika action == delete
+  if (data.action === "delete") {
+    var all = sheet.getDataRange().getValues();
+    for (var i = all.length - 1; i &gt;= 1; i--) {
+      if (String(all[i][0]) === String(data.id)) {
+        sheet.deleteRow(i + 1);
+      }
+    }
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "deleted" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  var rowValues = [
     data.id,
     new Date(),
     data.lokus,
@@ -570,13 +620,30 @@
     data.waktuMulai,
     data.waktuSelesai,
     (data.unsurPosko || []).join(", "),
-    data.stats.ada,
-    data.stats.tidak,
-    data.stats.baik,
-    data.stats.kurang,
-    data.temuanKhusus,
-    data.wawancaraText
-  ]);
+    data.stats ? data.stats.ada : 0,
+    data.stats ? data.stats.tidak : 0,
+    data.stats ? data.stats.baik : 0,
+    data.stats ? data.stats.kurang : 0,
+    data.temuanKhusus || "",
+    data.wawancaraText || "",
+    JSON.stringify(data)
+  ];
+
+  // Cek apakah ID sudah ada (Update) atau baru (Append)
+  var values = sheet.getDataRange().getValues();
+  var foundRow = -1;
+  for (var r = 1; r &lt; values.length; r++) {
+    if (String(values[r][0]) === String(data.id)) {
+      foundRow = r + 1;
+      break;
+    }
+  }
+
+  if (foundRow &gt; 0) {
+    sheet.getRange(foundRow, 1, 1, rowValues.length).setValues([rowValues]);
+  } else {
+    sheet.appendRow(rowValues);
+  }
 
   return ContentService
     .createTextOutput(JSON.stringify({ status: "success" }))
@@ -1185,10 +1252,10 @@
           <td class="p-2.5 align-top">
             <div id="kondisi_wrap_${item.id}" class="flex items-center justify-center gap-2 ${val.ketersediaan === 'ADA' ? '' : 'opacity-40 pointer-events-none'}">
               <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50 text-[11px] font-medium">
-                <input type="radio" name="kon_${item.id}" value="BAIK" ${val.kondisi === 'BAIK' ? 'checked' : ''} onchange="onKondisiChange('${item.id}')" class="text-blue-600"> BAIK
+                <input type="radio" name="kon_${item.id}" value="BAIK" ${val.kondisi === 'BAIK' ? 'checked' : ''} class="text-blue-600"> BAIK
               </label>
               <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-amber-50 text-[11px] font-medium">
-                <input type="radio" name="kon_${item.id}" value="KURANG" ${val.kondisi === 'KURANG' ? 'checked' : ''} onchange="onKondisiChange('${item.id}')" class="text-amber-600"> KURANG
+                <input type="radio" name="kon_${item.id}" value="KURANG" ${val.kondisi === 'KURANG' ? 'checked' : ''} class="text-amber-600"> KURANG
               </label>
             </div>
           </td>
@@ -1257,16 +1324,9 @@
       if (value === 'ADA') {
         wrap.classList.remove('opacity-40', 'pointer-events-none');
       } else {
-        wrap.classList.add('opacity-40', 'pointer-events-none', 'ring-0');
-        wrap.classList.remove('ring-2', 'ring-rose-500', 'rounded-lg', 'bg-rose-50/70', 'p-1');
+        wrap.classList.add('opacity-40', 'pointer-events-none');
         document.querySelectorAll(`input[name="kon_${id}"]`).forEach(r => r.checked = false);
       }
-    }
-
-    function onKondisiChange(id) {
-      const wrap = document.getElementById(`kondisi_wrap_${id}`);
-      if (!wrap) return;
-      wrap.classList.remove('ring-2', 'ring-rose-500', 'rounded-lg', 'bg-rose-50/70', 'p-1');
     }
 
     function renderPhotoPreview(id) {
@@ -1373,7 +1433,7 @@
     // 4c. INTEGRASI GOOGLE SHEETS (GOOGLE APPS SCRIPT)
     // -----------------------------------------------------------------------
     // Tempelkan Web App URL hasil deploy Google Apps Script di bawah ini
-    const GSHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxuUvDN3C867M7KWxOLqwEDwg-403uM-UOdlfn2-SDGmjrNUbZZ1Nj7GwEFq7HhJp1eSg/exec';
+    const GSHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzhzcxIFXE1CBgx_gngPDoLt1qXQDE6z6ai6Fplo6ufcjXhsUeNdA90_XqHNzzZqfHRhQ/exec';
 
     async function fetchRecordsFromGSheets() {
       if (!GSHEETS_WEBAPP_URL) return;
@@ -1382,11 +1442,13 @@
         if (!res.ok) throw new Error('Gagal mengambil data dari Spreadsheet');
         const json = await res.json();
         if (json && json.status === 'success' && Array.isArray(json.data)) {
-          // Simpan data lokal sementara untuk mempertahankan foto jika server belum mengirimnya
+          // Simpan data lokal sementara untuk mempertahankan foto & data baru yang belum sinkron
           const localMap = {};
           records.forEach(r => { localMap[r.id] = r; });
 
-          records = json.data.map(remoteRec => {
+          const mergedIds = new Set();
+          const mergedRecords = json.data.map(remoteRec => {
+            mergedIds.add(remoteRec.id);
             const localRec = localMap[remoteRec.id];
             if (localRec && localRec.indicators && remoteRec.indicators) {
               Object.keys(localRec.indicators).forEach(k => {
@@ -1399,6 +1461,14 @@
             return remoteRec;
           });
 
+          // Pertahankan data lokal yang belum ada di Spreadsheet agar tidak langsung hilang
+          records.forEach(localRec => {
+            if (!mergedIds.has(localRec.id)) {
+              mergedRecords.unshift(localRec);
+            }
+          });
+
+          records = mergedRecords;
           saveRecordsToStorage();
           renderDashboard();
           renderLaporan();
@@ -1452,42 +1522,20 @@
       const cfg = LOKUS_CONFIG[activeLokus];
       const editId = document.getElementById('editRecordId').value;
 
-      // Validasi: jika Ketersediaan = ADA, wajib pilih Kondisi (BAIK / KURANG)
-      const missingKondisi = [];
-      let firstMissingEl = null;
-      cfg.items.forEach(item => {
-        if (item.section) return;
-        const kEl = document.querySelector(`input[name="ket_${item.id}"]:checked`);
-        const cEl = document.querySelector(`input[name="kon_${item.id}"]:checked`);
-        const wrap = document.getElementById(`kondisi_wrap_${item.id}`);
-        if (wrap) {
-          wrap.classList.remove('ring-2', 'ring-rose-500', 'rounded-lg', 'bg-rose-50/70', 'p-1');
-        }
-        if (kEl && kEl.value === 'ADA' && !cEl) {
-          missingKondisi.push(item.no);
-          if (wrap) {
-            wrap.classList.add('ring-2', 'ring-rose-500', 'rounded-lg', 'bg-rose-50/70', 'p-1');
-            if (!firstMissingEl) firstMissingEl = wrap;
-          }
-        }
-      });
-
-      if (missingKondisi.length > 0) {
-        if (firstMissingEl) firstMissingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast(`Wajib isi Kondisi (BAIK/KURANG) untuk nomor: ${missingKondisi.join(', ')}`, true);
-        return;
-      }
-
       const unsurPosko = [];
       document.querySelectorAll('input[name="unsurPosko"]:checked').forEach(cb => unsurPosko.push(cb.value));
 
       const indicators = {};
+      let missingKondisiItem = null;
       cfg.items.forEach(item => {
         if (item.section) return;
         const kEl = document.querySelector(`input[name="ket_${item.id}"]:checked`);
         const cEl = document.querySelector(`input[name="kon_${item.id}"]:checked`);
         const nEl = document.getElementById(`note_${item.id}`);
         const fotoVal = indicatorPhotos[item.id] || '';
+        if (kEl && kEl.value === 'ADA' && !cEl && !missingKondisiItem) {
+          missingKondisiItem = item;
+        }
         if (kEl || (nEl && nEl.value.trim() !== '') || fotoVal) {
           indicators[item.id] = {
             ketersediaan: kEl ? kEl.value : '',
@@ -1497,6 +1545,17 @@
           };
         }
       });
+
+      if (missingKondisiItem) {
+        const wrap = document.getElementById(`kondisi_wrap_${missingKondisiItem.id}`);
+        if (wrap) {
+          wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          wrap.classList.add('ring-2', 'ring-rose-500', 'rounded-lg', 'p-1');
+          setTimeout(() => wrap.classList.remove('ring-2', 'ring-rose-500', 'rounded-lg', 'p-1'), 3000);
+        }
+        showToast(`Indikator ${missingKondisiItem.no} berstatus ADA, wajib pilih kondisi BAIK atau KURANG!`, true);
+        return;
+      }
 
       const pasarData = {};
       if (cfg.hasPasarTable) {
@@ -1802,9 +1861,14 @@
       setTimeout(() => document.body.classList.remove('printing-modal'), 500);
     }
 
-    function editRecord(id) {
+    async function editRecord(id) {
+      // Pastikan mengambil data terbaru dari database sebelum mengedit (kolaborasi multi-pengguna)
+      await fetchRecordsFromGSheets();
       const r = records.find(x => x.id === id);
-      if (!r) return;
+      if (!r) {
+        showToast('Data tidak ditemukan atau telah dihapus oleh pengguna lain.', true);
+        return;
+      }
       switchTab('input');
       selectLokus(r.lokus, true);
       document.getElementById('editRecordId').value = r.id;
