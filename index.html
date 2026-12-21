@@ -1228,15 +1228,16 @@
       reader.onload = function(evt) {
         const img = new Image();
         img.onload = function() {
-          // Kompres foto agar ukuran penyimpanan tetap ringan
-          const maxW = 640;
+          // Kompres foto lebih ringan (maks 320px, kualitas 0.5) agar aman disimpan
+          // di Google Spreadsheet maupun localStorage tanpa melebihi batas 50.000 karakter/sel
+          const maxW = 320;
           const scale = Math.min(1, maxW / img.width);
           const canvas = document.createElement('canvas');
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.5);
           indicatorPhotos[id] = dataUrl;
           renderPhotoPreview(id);
         };
@@ -1365,7 +1366,7 @@
     // 4c. INTEGRASI GOOGLE SHEETS (GOOGLE APPS SCRIPT)
     // -----------------------------------------------------------------------
     // Tempelkan Web App URL hasil deploy Google Apps Script di bawah ini
-    const GSHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx_LwciyXURSNvcU7rU3DyYDsr0zMo2luJ4mnBrFAqqvfVDVkgyMrlos557nLmXeBHdgA/exec';
+    const GSHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxuUvDN3C867M7KWxOLqwEDwg-403uM-UOdlfn2-SDGmjrNUbZZ1Nj7GwEFq7HhJp1eSg/exec';
 
     async function fetchRecordsFromGSheets() {
       if (!GSHEETS_WEBAPP_URL) return;
@@ -1374,7 +1375,23 @@
         if (!res.ok) throw new Error('Gagal mengambil data dari Spreadsheet');
         const json = await res.json();
         if (json && json.status === 'success' && Array.isArray(json.data)) {
-          records = json.data;
+          // Simpan data lokal sementara untuk mempertahankan foto jika server belum mengirimnya
+          const localMap = {};
+          records.forEach(r => { localMap[r.id] = r; });
+
+          records = json.data.map(remoteRec => {
+            const localRec = localMap[remoteRec.id];
+            if (localRec && localRec.indicators && remoteRec.indicators) {
+              Object.keys(localRec.indicators).forEach(k => {
+                if (localRec.indicators[k].foto && (!remoteRec.indicators[k] || !remoteRec.indicators[k].foto)) {
+                  if (!remoteRec.indicators[k]) remoteRec.indicators[k] = {};
+                  remoteRec.indicators[k].foto = localRec.indicators[k].foto;
+                }
+              });
+            }
+            return remoteRec;
+          });
+
           saveRecordsToStorage();
           renderDashboard();
           renderLaporan();
@@ -1399,6 +1416,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
+        // Muat ulang data dari server setelah jeda singkat agar URL foto Google Drive
+        // dan data terbaru langsung sinkron untuk diedit/dilihat pengguna lain
+        setTimeout(() => {
+          fetchRecordsFromGSheets();
+        }, 2000);
       } catch (err) {
         console.error('Gagal sinkron ke Database:', err);
       }
